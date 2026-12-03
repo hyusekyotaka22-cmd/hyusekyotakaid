@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html dir='ltr' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='UTF-8'/>
+<meta content='width=device-width, initial-scale=1.0, maximum-scale=5.0' name='viewport'/>
+<title>HyuseKyotakaID &#8212; TAKE YOUR PATCH // Game Translation Hub</title>
+<link href='https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=DotGothic16&display=swap' rel='stylesheet'/>
+<style id='page-skin-1' type='text/css'>
+/* Blogger skin placeholder - CSS utama ada di style tag di bawah */
+
+</style>
+<style type='text/css'>
+  :root{
+    --red:#E60012; --red-bright:#FF1F32; --red-dark:#8F000B;
+    --black:#0B0B0E; --panel:#14141B; --panel2:#1D1D27;
+    --white:#F8F8FB; --muted:#A7A7B8; --line:#2E2E3C;
+    --gold:#FACC15; --blue:#38BDF8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--black); color:var(--white);
+    font-family:'Archivo',sans-serif; min-height:100vh; overflow-x:hidden;
+    background-image:
+      radial-gradient(rgba(230,0,18,.20) 1.3px, transparent 1.4px),
+      linear-gradient(125deg, rgba(230,0,18,.13) 0%, rgba(11,11,14,.97) 46%, rgba(230,0,18,.15) 100%);
+    background-size:16px 16px, 100% 100%;
+    background-attachment:fixed;
+  }
+  button{font-family:inherit; min-height:44px}
+  .anton{font-family:'Anton',sans-serif}
+  .chakra{font-family:'Chakra Petch',sans-serif}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:60;
+    background:rgba(11,11,14,.97); border-bottom:3px solid var(--red);
+    padding:8px 14px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; cursor:pointer; background:none;border:none;color:inherit;text-align:left;padding:0;min-height:44px}
+  .logo{
+    background:var(--red); color:#fff; font-family:'Anton',sans-serif; font-size:1.25rem; letter-spacing:1px;
+    padding:4px 10px; border:2px solid #fff; transform:skewX(-14deg) rotate(-2deg);
+    box-shadow:3px 3px 0 #fff; line-height:1;
+  }
+  .logo span{display:inline-block; transform:skewX(14deg)}
+  .site-name{font-family:'Anton',sans-serif; font-size:1.15rem; letter-spacing:.8px; line-height:1.05; text-shadow:2px 2px 0 var(--red)}
+  .site-sub{font-family:'Chakra Petch',sans-serif; font-weight:700; font-style:italic; font-size:.62rem; color:var(--muted); letter-spacing:.6px; text-transform:uppercase}
+  .site-sub b{color:var(--red-bright)}
+  .search-wrap{flex:1; min-width:200px; max-width:520px; margin-left:auto}
+  .search-box{
+    display:flex; align-items:center; background:var(--panel); border:2px solid var(--line);
+    transform:skewX(-10deg); padding:0 12px;
+  }
+  .search-box:focus-within{border-color:var(--red)}
+  .search-box input{
+    flex:1; background:none; border:none; outline:none; color:#fff; min-height:44px;
+    font-family:'Chakra Petch',sans-serif; font-size:.9rem; font-weight:600; transform:skewX(10deg);
+  }
+  .search-box input::placeholder{color:#6E6E80}
+  .search-ico{transform:skewX(10deg); color:var(--muted); font-size:1rem}
+
+  /* ---------- FILTER CHIPS ---------- */
+  .filters{max-width:1380px; margin:16px auto 0; padding:0 18px; display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  .chip{
+    background:var(--panel); color:#fff; border:1.5px solid #4A4A5C; padding:8px 20px;
+    font-family:'Anton',sans-serif; font-size:.92rem; letter-spacing:1px; text-transform:uppercase;
+    transform:skewX(-14deg); cursor:pointer;
+  }
+  .chip span{display:inline-block; transform:skewX(14deg)}
+  .chip:hover{border-color:var(--red-bright)}
+  .chip.active{background:var(--red); border-color:var(--red); box-shadow:3px 3px 0 rgba(255,255,255,.85)}
+  .chip-sep{width:100%; height:0}
+  .filter-label{font-family:'Anton',sans-serif; font-size:.75rem; letter-spacing:1px; color:var(--gold); text-transform:uppercase; margin-right:2px}
+
+  /* ---------- HOME LAYOUT ---------- */
+  .wrap{max-width:1380px; margin:0 auto; padding:0 14px 40px}
+  .home-grid{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(280px,.9fr); gap:16px; margin-top:14px; align-items:start}
+
+  .featured{
+    background:linear-gradient(150deg,#1B1B26 0%, #12121A 70%);
+    border:2px solid #E8E8F2; padding:14px;
+    clip-path:polygon(0 0, 100% 0, 97.5% 100%, 0 100%);
+    box-shadow:6px 6px 0 var(--red);
+  }
+  .feat-inner{display:grid; grid-template-columns:132px minmax(0,1fr) minmax(190px,270px); gap:14px; align-items:center}
+  .led{background:#050505; border:2px solid #2A2A33; box-shadow:inset 0 0 22px rgba(0,0,0,.9), inset 0 0 4px rgba(255,176,0,.25); padding:10px 12px; position:relative; overflow:hidden; font-family:'DotGothic16','Chakra Petch',monospace}
+  .led::before{content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(255,176,0,.13) 1px, transparent 1.5px); background-size:5px 5px; pointer-events:none}
+  .led-head{display:flex; justify-content:space-between; align-items:center; font-size:.6rem; letter-spacing:2px; color:#FFB000; opacity:.85; margin-bottom:6px; position:relative}
+  .led-dot{width:7px; height:7px; border-radius:50%; background:#FF3B30; box-shadow:0 0 8px #FF3B30; animation:ledBlink 1.1s steps(1) infinite}
+  @keyframes ledBlink{50%{opacity:.15}}
+  .led-word{position:relative; color:#FFB000; text-shadow:0 0 6px rgba(255,176,0,.75), 0 0 18px rgba(255,176,0,.35); text-transform:uppercase; line-height:1.15}
+  .led-en{font-size:1.5rem; letter-spacing:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .led-id{font-size:.95rem; letter-spacing:1px; color:#FFD34D; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .led-word.swap{animation:ledIn .45s steps(6) both}
+  @keyframes ledIn{0%{transform:translateY(9px); opacity:0}60%{opacity:1}100%{transform:translateY(0); opacity:1}}
+  .led-foot{position:relative; display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:.6rem; letter-spacing:2px; color:#FFB000; opacity:.85}
+  .led-segs{display:flex; gap:3px}
+  .led-segs i{width:11px; height:5px; background:#2A2008; display:block}
+  .led-segs i.on{background:#FFB000; box-shadow:0 0 6px rgba(255,176,0,.8)}
+  @media (max-width:920px){ .led{grid-column:1 / -1} }
+  @media (max-width:560px){ .led-en{font-size:1.25rem} }
+  .cover{
+    aspect-ratio:1/1; border:3px solid var(--red); position:relative; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:flex-end; padding:8px;
+  }
+  .cover .cov-plat{position:absolute; top:0; left:0; background:#000; color:#fff; border-right:2px solid var(--red); border-bottom:2px solid var(--red); font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:.6rem; padding:2px 6px; writing-mode:vertical-rl; letter-spacing:2px}
+  .cover .cov-title{font-family:'Anton',sans-serif; font-size:.95rem; line-height:1.1; text-transform:uppercase; text-shadow:2px 2px 0 #000}
+  .cover .cov-hint{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Chakra Petch',sans-serif; font-size:.58rem; font-weight:700; letter-spacing:2px; color:rgba(255,255,255,.45)}
+  .cover .cov-sub{font-family:'Chakra Petch',sans-serif; font-size:.6rem; font-weight:700; letter-spacing:1px; color:#FFD9DC; text-transform:uppercase}
+  .feat-genre{font-family:'Chakra Petch',sans-serif; font-weight:700; font-style:italic; color:var(--red-bright); font-size:.82rem; margin-bottom:3px}
+  .feat-title{font-family:'Anton',sans-serif; font-size:1.45rem; line-height:1.12; text-transform:none; margin-bottom:6px}
+  .patch-ready{font-family:'Anton',sans-serif; color:var(--red-bright); font-size:.92rem; letter-spacing:1px; font-style:italic; margin-bottom:2px}
+  .feat-meta{font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:.88rem; color:#D8D8E4; margin-bottom:10px}
+  .bar-track{height:10px; background:#000; border:1px solid #55556A; transform:skewX(-18deg); overflow:hidden; margin-bottom:5px}
+  .bar-fill{height:100%; background:linear-gradient(90deg,var(--red-dark),var(--red-bright))}
+  .bar-label{font-family:'Chakra Petch',sans-serif; font-weight:700; font-style:italic; letter-spacing:1px; font-size:.78rem}
+  .big-download{
+    margin-top:14px; width:100%; background:var(--red); color:#fff; border:none; cursor:pointer;
+    font-family:'Anton',sans-serif; font-size:clamp(1.05rem,2.6vw,1.45rem); letter-spacing:1px;
+    padding:11px 10px; clip-path:polygon(2% 0, 100% 0, 98% 100%, 0 100%);
+  }
+  .big-download:hover{background:var(--red-bright)}
+
+  .side-stack{display:flex; flex-direction:column; gap:14px}
+  .calling-card{
+    background:#fff; color:#0B0B0E; padding:12px 14px 14px;
+    clip-path:polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 20px) 100%, 0 100%);
+    box-shadow:5px 5px 0 var(--red);
+  }
+  .calling-card h3{font-family:'Archivo',sans-serif; font-weight:700; font-style:italic; font-size:.92rem; margin-bottom:4px}
+  .calling-card p{font-size:.85rem; line-height:1.5}
+  .calling-card .cc-btn{display:inline-block; margin-top:10px; background:var(--red); color:#fff; font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:.82rem; letter-spacing:.4px; text-decoration:none; padding:9px 16px; box-shadow:3px 3px 0 #0B0B0E}
+  .calling-card .cc-btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 #0B0B0E}
+  .roster{background:var(--panel); border:1.5px solid var(--line); border-top:4px solid var(--red); padding:8px}
+  .roster-item{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:left; cursor:pointer;
+    background:none; border:none; border-bottom:1px solid var(--line); color:#fff; padding:10px 8px; min-height:64px;
+  }
+  .roster-item:last-child{border-bottom:none}
+  .roster-item:hover{background:var(--panel2)}
+  .r-thumb{width:52px; height:52px; flex-shrink:0; border:2px solid var(--red); display:flex; align-items:center; justify-content:center; font-family:'Anton',sans-serif; font-size:.95rem; color:#fff; text-shadow:1px 1px 0 #000; text-align:center; line-height:1.05; padding:2px}
+  .r-mid{flex:1; min-width:0}
+  .r-name{font-weight:700; font-size:1rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .r-meta{color:var(--muted); font-size:.82rem; margin-top:2px}
+  .lang-badge{background:#3A3A48; color:#fff; font-family:'Anton',sans-serif; font-size:.85rem; letter-spacing:1px; padding:6px 14px; transform:skewX(-12deg); flex-shrink:0}
+  .lang-badge.idn{background:var(--red)}
+
+  /* ---------- ARCHIVE BROWSER (kiri: kategori, kanan: isi) ---------- */
+  .section-head{display:flex; align-items:baseline; gap:10px; margin:20px 0 9px; flex-wrap:wrap}
+  .section-head h2{font-family:'Anton',sans-serif; font-size:1.05rem; letter-spacing:1px; text-transform:uppercase; text-shadow:2px 2px 0 var(--red-dark)}
+  .section-head .cnt{font-family:'Chakra Petch',sans-serif; font-weight:700; color:var(--muted); font-size:.72rem}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+  .soon-table{width:100%; border-collapse:collapse; background:#0B0B10; border:1.5px solid var(--line)}
+  .soon-table th{font-family:'Anton',sans-serif; font-size:.8rem; letter-spacing:1px; text-transform:uppercase; text-align:left; color:var(--gold); background:#14141C; padding:9px 12px; border-bottom:1.5px solid var(--line)}
+  .soon-table td{font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:.86rem; padding:8px 12px; border-bottom:1px dashed #2A2A38}
+  .soon-table tr:last-child td{border-bottom:none}
+  .soon-table td.plat{color:var(--muted); white-space:nowrap; width:110px}
+  .soon-table tr.more td{color:var(--muted); font-style:italic}
+  .soon-note{margin-top:10px; font-size:.88rem; line-height:1.6; color:#cfd3dc}
+  .soon-note b{color:var(--gold)}
+  .soon-table td.vote{width:118px; white-space:nowrap}
+  .soon-btn{font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:.76rem; background:#14141C; color:#E8E8F0; border:1.5px solid var(--line); padding:6px 9px; cursor:pointer; display:inline-flex; align-items:center; gap:7px}
+  .soon-btn .cnt{background:#26262F; color:var(--gold); padding:1px 7px; font-size:.74rem}
+  .soon-btn:active{transform:scale(.96)}
+  .soon-btn.voted{border-color:var(--gold); background:#2A2410}
+  .soon-btn:disabled{cursor:default; opacity:.85}
+  .fb-card{margin-top:12px; background:#0B0B10; border:1.5px solid var(--line); border-left:5px solid #1877F2; padding:14px}
+  .fb-card h3{font-family:'Anton',sans-serif; font-size:.95rem; letter-spacing:.8px; text-transform:uppercase; margin-bottom:5px}
+  .fb-card p{font-size:.87rem; line-height:1.55; color:#cfd3dc}
+  .fb-card .fb-btn{display:inline-block; margin-top:10px; background:#1877F2; color:#fff; font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:.82rem; letter-spacing:.4px; text-decoration:none; padding:9px 16px; box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+  .fb-card .fb-btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(0,0,0,.55)}
+  .dl-count{font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:.85rem; color:var(--gold); margin-top:2px}
+  .browser{display:flex; flex-direction:column; gap:9px}
+  .rail{display:flex; flex-direction:row; flex-wrap:wrap; gap:5px; align-items:center}
+  .rail-btn{
+    background:var(--panel); border:1.5px solid var(--line); color:#fff; cursor:pointer; text-align:left;
+    padding:3px 10px; display:inline-flex; align-items:center; gap:5px; transform:skewX(-8deg); min-height:28px;
+  }
+  .rail-btn:hover{border-color:var(--red)}
+  .rail-btn .rb-inner{transform:skewX(8deg); flex:1; min-width:0; display:flex; align-items:baseline; gap:5px}
+  .rb-name{font-family:'Anton',sans-serif; font-size:.78rem; letter-spacing:.6px; text-transform:uppercase; white-space:nowrap}
+  .rb-count{font-family:'Chakra Petch',sans-serif; font-size:.6rem; font-weight:700; color:var(--muted)}
+  .rb-arrow{transform:skewX(8deg); color:var(--red-bright); font-family:'Anton',sans-serif; font-size:.75rem; flex-shrink:0}
+  .rail-btn.sel{background:var(--red); border-color:#fff; box-shadow:2px 2px 0 rgba(255,255,255,.85)}
+  .rail-btn.sel .rb-count{color:#FFD9DC}
+  .rail-btn.sel .rb-arrow{color:#fff}
+  .rail-btn.empty{opacity:.45}
+  .panel-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px; min-height:90px}
+  .panel-empty{
+    border:2px dashed var(--line); padding:18px 12px; text-align:center; color:var(--muted);
+    font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:.78rem; grid-column:1/-1;
+  }
+  .panel-empty b{color:#fff; font-family:'Anton',sans-serif; letter-spacing:1px; display:block; font-size:.88rem; margin-bottom:4px}
+  .card{
+    background:var(--panel); border:1.5px solid var(--line); cursor:pointer; text-align:left; color:#fff;
+    padding:0; overflow:hidden; display:flex; flex-direction:column; min-height:0;
+  }
+  .card:hover{border-color:var(--red); transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--red)}
+  .card .cover{aspect-ratio:16/8; border:none; border-bottom:3px solid var(--red)}
+  .card .cover .cov-title{font-size:.78rem}
+  .card-body{padding:7px 9px 9px; display:flex; flex-direction:column; gap:4px; flex:1}
+  .card-title{font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:.8rem; line-height:1.3}
+  .card-meta{font-size:.66rem; color:var(--muted); font-family:'Chakra Petch',sans-serif; font-weight:600}
+  .card .bar-track{height:7px; margin-top:auto}
+  .card .bar-label{font-size:.66rem}
+  .empty{
+    border:2px dashed var(--line); padding:24px 16px; text-align:center; color:var(--muted);
+    font-family:'Chakra Petch',sans-serif; font-weight:600; grid-column:1/-1;
+  }
+  .empty b{color:#fff; font-family:'Anton',sans-serif; letter-spacing:1px; display:block; font-size:.95rem; margin-bottom:5px}
+
+  /* ---------- DETAIL (Persona 5 battle style) ---------- */
+  #detail-view{display:none}
+  .back-btn{
+    background:#fff; color:#000; border:none; cursor:pointer; margin-top:14px;
+    font-family:'Anton',sans-serif; font-size:.82rem; letter-spacing:1px; padding:7px 14px;
+    transform:skewX(-12deg); box-shadow:3px 3px 0 var(--red);
+  }
+  .back-btn span{display:inline-block; transform:skewX(12deg)}
+  .detail-grid{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr); gap:16px; margin-top:14px; align-items:start}
+  .hero-card{
+    background:var(--panel); border:2px solid #E8E8F2; box-shadow:5px 5px 0 var(--red); overflow:hidden;
+  }
+  .hero-top{background:#000; border-bottom:3px solid var(--red); padding:7px 12px; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap}
+  .turn-badge{background:var(--red); color:#fff; font-family:'Anton',sans-serif; font-size:.75rem; letter-spacing:1px; padding:4px 10px; transform:skewX(-12deg); text-transform:uppercase}
+  .weak-badge{background:var(--gold); color:#000; font-family:'Anton',sans-serif; font-size:.72rem; padding:4px 10px; transform:skewX(-12deg); text-transform:uppercase}
+  .hero-split{display:grid; grid-template-columns:140px minmax(0,1fr); gap:13px; padding:13px; background:linear-gradient(135deg, rgba(230,0,18,.16), rgba(20,20,27,.4) 65%); border-bottom:2px dashed var(--line)}
+  .hero-split .cover{aspect-ratio:1/1; border:3px solid #fff; box-shadow:4px 4px 0 var(--red)}
+  .d-genre{font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:.7rem; color:var(--red-bright); text-transform:uppercase; letter-spacing:.7px; margin-bottom:3px}
+  .d-title{font-family:'Anton',sans-serif; font-size:1.4rem; line-height:1.1; text-transform:uppercase; text-shadow:2px 2px 0 var(--red-dark); margin-bottom:8px}
+  .stat-bars{display:flex; flex-direction:column; gap:8px}
+  .bar-row{display:flex; align-items:center; gap:9px}
+  .bar-key{font-family:'Anton',sans-serif; font-size:.8rem; width:52px; color:var(--red-bright)}
+  .bar-key.blue{color:var(--blue)}
+  .bar-row .bar-track{flex:1; margin:0; height:12px; border-color:#E8E8F2}
+  .bar-fill.blue{background:linear-gradient(90deg,#0369A1,var(--blue))}
+  .bar-val{font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:.78rem; min-width:76px; text-align:right}
+  .credit-line{margin-top:12px; font-family:'Chakra Petch',sans-serif; font-size:.82rem; color:var(--muted)}
+  .credit-line b{color:#fff}
+
+  .cmd-zone{padding:13px}
+  .cmd-label{font-family:'Anton',sans-serif; letter-spacing:1px; color:var(--muted); font-size:.8rem; text-transform:uppercase; margin-bottom:10px; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap}
+  .cmd-label .ver{color:var(--gold)}
+  .cmd-stack{display:flex; flex-direction:column; gap:6px; max-width:360px}
+  .cmd-btn{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    background:#000; color:#fff; border:2px solid var(--line); cursor:pointer;
+    padding:7px 12px; transform:skewX(-10deg); text-align:left; width:100%;
+  }
+  .cmd-btn:hover{border-color:#fff}
+  .cmd-btn.sel{background:var(--red); border-color:#fff; box-shadow:3px 3px 0 #fff}
+  .cmd-inner{transform:skewX(10deg)}
+  .cmd-main{font-family:'Anton',sans-serif; font-size:.95rem; letter-spacing:.8px; text-transform:uppercase; display:block}
+  .cmd-sub{font-family:'Chakra Petch',sans-serif; font-size:.64rem; font-weight:700; opacity:.85}
+  .cmd-key{transform:skewX(10deg); background:#fff; color:#000; font-family:'Anton',sans-serif; font-size:.7rem; padding:2px 7px; flex-shrink:0}
+  .cmd-panel{
+    margin-top:13px; background:#0E0E13; border:1.5px solid var(--line); border-left:6px solid var(--red);
+    padding:12px 14px; font-size:.86rem; line-height:1.6; color:#DEDEE9; min-height:100px;
+  }
+  .cmd-panel h3{font-family:'Anton',sans-serif; letter-spacing:.6px; text-transform:uppercase; font-size:.92rem; color:#fff; margin-bottom:6px}
+  .cmd-panel ol,.cmd-panel ul{padding-left:20px}
+  .cmd-panel li{margin-bottom:5px}
+  .cmd-panel .dl-btn{
+    display:inline-block; margin-top:12px; background:var(--red); color:#fff; text-decoration:none;
+    font-family:'Anton',sans-serif; letter-spacing:1px; padding:12px 22px; transform:skewX(-10deg);
+  }
+  .cmd-panel .note{color:var(--muted); font-size:.82rem; margin-top:10px}
+  .shot-gap{border:2px dashed #3A3A4C; padding:26px 16px; text-align:center; color:var(--muted); font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:.85rem}
+
+  /* ---------- PENGENALAN KARAKTER ---------- */
+  .chars-card{margin-top:16px; background:var(--panel); border:2px solid #E8E8F2; box-shadow:5px 5px 0 var(--red); padding:13px}
+  .chars-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:11px}
+  .chars-head h2{font-family:'Anton',sans-serif; font-size:1.05rem; letter-spacing:1px; text-transform:uppercase; text-shadow:2px 2px 0 var(--red-dark)}
+  .chars-head .cnt{font-family:'Chakra Petch',sans-serif; font-weight:700; color:var(--muted); font-size:.72rem}
+  .char-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px}
+  .shot-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px}
+  .shot-grid img{width:100%; aspect-ratio:16/9; object-fit:cover; border:2px solid #E8E8F2; display:block}
+  .card{position:relative}
+  .card.premium{border-color:#D4AF37; box-shadow:8px 8px 0 #D4AF37}
+  .prem-tag{position:absolute; top:12px; right:-8px; z-index:4; background:linear-gradient(135deg,#F7DC6F,#B8860B); color:#1A1206; font-family:'Archivo Black',sans-serif; font-size:11px; letter-spacing:1px; padding:5px 12px; box-shadow:3px 3px 0 rgba(0,0,0,.5)}
+  .btn-dl{display:inline-block; background:#E60012; color:#FFF; font-family:'Archivo Black',sans-serif; font-size:.95rem; letter-spacing:1px; padding:12px 24px; text-decoration:none; transform:skewX(-8deg); box-shadow:5px 5px 0 #0A0A12}
+  #detail-view.premium .btn-dl{background:linear-gradient(135deg,#F7DC6F,#B8860B); color:#1A1206}
+  #detail-view.premium #d-title{color:#F7DC6F}
+  #detail-view.premium #bs-banner{color:#F7DC6F}
+  .char-card{background:#0E0E13; border:1.5px solid var(--line); overflow:hidden}
+  .char-photo{
+    aspect-ratio:4/3; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+    border-bottom:3px solid var(--red); color:#fff; text-align:center; padding:10px;
+  }
+  .char-photo .cp-initials{font-family:'Anton',sans-serif; font-size:1.7rem; letter-spacing:2px; text-shadow:2px 2px 0 #000; line-height:1}
+  .char-photo .cp-tag{font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:.6rem; letter-spacing:1.5px; text-transform:uppercase; background:#000; border:1px dashed #6E6E80; color:var(--muted); padding:3px 8px}
+  .char-body{padding:9px 11px 11px}
+  .char-name{font-family:'Anton',sans-serif; font-size:.95rem; letter-spacing:.6px; text-transform:uppercase}
+  .char-role{font-family:'Chakra Petch',sans-serif; font-weight:700; font-style:italic; font-size:.68rem; color:var(--red-bright); text-transform:uppercase; letter-spacing:.6px; margin:2px 0 6px}
+  .char-desc{font-size:.8rem; line-height:1.55; color:#DEDEE9}
+  .chars-empty{border:2px dashed var(--line); padding:18px 12px; text-align:center; color:var(--muted); font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:.78rem}
+  .chars-empty b{color:#fff; font-family:'Anton',sans-serif; letter-spacing:1px; display:block; font-size:.88rem; margin-bottom:4px}
+
+  /* ---------- BATTLE STAGE (khusus landscape, gaya UI battle Persona 5) ---------- */
+  .battle-stage{display:none}
+  @media (orientation:landscape) and (min-width:640px){
+    #detail-view .wrap{position:relative}
+    #detail-view .detail-grid{display:none}
+    #detail-view .back-btn{position:absolute; top:10px; left:24px; z-index:8; margin-top:0}
+    .battle-stage{
+      display:block; position:relative; margin-top:14px; width:100%; aspect-ratio:16/8.6;
+      max-height:calc(100vh - 150px); min-height:400px; overflow:hidden;
+      background:#0A0A10; border:2px solid #E8E8F2; box-shadow:6px 6px 0 var(--red);
+    }
+    .bs-bg{position:absolute; inset:0; background-size:cover}
+    .bs-bg::after{content:""; position:absolute; inset:0; background:radial-gradient(rgba(255,255,255,.16) 1.2px, transparent 1.3px); background-size:15px 15px; opacity:.5}
+    .bs-shard{position:absolute; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14)}
+    .bs-banner{
+      position:absolute; top:4%; left:2.5%; z-index:4; max-width:44%;
+      transform:rotate(-5deg); background:#0B0B0E; border:3px solid #fff;
+      box-shadow:5px 5px 0 var(--red); padding:5px 14px 7px;
+      font-family:'Anton',sans-serif; font-size:clamp(1rem,2.6vw,1.7rem); letter-spacing:1px;
+      text-transform:uppercase; line-height:1.05; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .bs-banner b{color:var(--red-bright)}
+    .bs-banner small{display:block; font-size:.42em; letter-spacing:2px; color:var(--gold)}
+    .bs-portrait{
+      position:absolute; left:2.5%; bottom:4%; z-index:4; width:29%; max-width:300px;
+      transform:rotate(-2deg); background:linear-gradient(160deg,var(--red) 0%,var(--red-dark) 78%);
+      border:3px solid #0B0B0E; box-shadow:5px 5px 0 #000; padding:8px 10px 9px;
+    }
+    .bs-photo{
+      aspect-ratio:16/8.5; background:#101018; border:2px solid #0B0B0E; margin-bottom:6px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; text-align:center; padding:6px;
+    }
+    .bs-photo .ini{font-family:'Anton',sans-serif; font-size:clamp(1.2rem,2.6vw,1.9rem); letter-spacing:3px; color:#fff; text-shadow:2px 2px 0 #000; line-height:1}
+    .bs-photo .tag{font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:.55rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); border:1px dashed #6E6E80; padding:2px 6px}
+    .bs-name{font-family:'Anton',sans-serif; font-size:clamp(.85rem,1.9vw,1.25rem); line-height:1.08; text-transform:uppercase; text-shadow:2px 2px 0 #000}
+    .bs-code{font-family:'Chakra Petch',sans-serif; font-weight:700; font-style:italic; font-size:clamp(.58rem,1.2vw,.72rem); color:#FFD9DC; margin:1px 0 6px}
+    .bs-bars{display:flex; flex-direction:column; gap:4px}
+    .bs-bar-row{display:flex; align-items:center; gap:6px}
+    .bs-bar-key{font-family:'Anton',sans-serif; font-size:clamp(.62rem,1.3vw,.8rem); width:44px; color:#fff; text-shadow:1px 1px 0 #000}
+    .bs-bar-key.blue{color:var(--blue)}
+    .bs-bar-track{flex:1; height:9px; background:#000; border:1px solid rgba(255,255,255,.65); transform:skewX(-18deg); overflow:hidden}
+    .bs-bar-fill{height:100%; background:linear-gradient(90deg,#7F0008,var(--red-bright))}
+    .bs-bar-fill.blue{background:linear-gradient(90deg,#0369A1,var(--blue))}
+    .bs-bar-val{font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:clamp(.55rem,1.1vw,.7rem); min-width:58px; text-align:right}
+    .bs-credit{margin-top:6px; font-family:'Chakra Petch',sans-serif; font-size:clamp(.55rem,1.1vw,.7rem); color:#FFD9DC}
+    .bs-credit b{color:#fff}
+    .bs-commands{
+      position:absolute; left:35%; top:50%; transform:translateY(-56%); z-index:5;
+      display:flex; flex-direction:column; gap:5px; width:27%; max-width:290px;
+    }
+    .bs-cmd-label{
+      align-self:flex-start; background:#fff; color:#000; transform:rotate(-7deg);
+      font-family:'Anton',sans-serif; font-size:clamp(.6rem,1.3vw,.8rem); letter-spacing:1px;
+      padding:2px 10px; margin-bottom:3px; text-transform:uppercase;
+    }
+    .bs-cmd{
+      display:flex; align-items:center; justify-content:space-between; gap:6px; width:100%;
+      background:#0B0B0E; color:#fff; border:2px solid rgba(255,255,255,.55); cursor:pointer;
+      padding:5px 10px; transform:skewX(-12deg); text-align:left; min-height:0;
+    }
+    .bs-cmd:nth-child(odd){margin-left:12px}
+    .bs-cmd:hover{border-color:#fff}
+    .bs-cmd.sel{background:var(--red); border-color:#fff; box-shadow:3px 3px 0 #fff}
+    .bs-cmd .cm{transform:skewX(12deg); font-family:'Anton',sans-serif; font-size:clamp(.72rem,1.7vw,1.02rem); letter-spacing:.8px; text-transform:uppercase; line-height:1.1}
+    .bs-cmd .ck{transform:skewX(12deg); background:#fff; color:#000; font-family:'Anton',sans-serif; font-size:.62rem; padding:1px 6px; flex-shrink:0}
+    .bs-log{
+      position:absolute; right:0; top:0; bottom:0; z-index:4; width:23.5%; min-width:190px;
+      background:#050508; border-left:4px solid #fff; transform:skewX(-3deg); transform-origin:top right;
+      padding:14px 14px 12px 20px; display:flex; flex-direction:column; gap:5px; overflow:hidden;
+    }
+    .bs-log-inner{transform:skewX(3deg); display:flex; flex-direction:column; gap:5px; min-height:0; flex:1}
+    .bs-turn{
+      background:#fff; color:#000; font-family:'Anton',sans-serif; letter-spacing:.6px;
+      font-size:clamp(.72rem,1.6vw,1rem); padding:4px 8px; text-transform:uppercase; line-height:1.15;
+    }
+    .bs-logline{font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:clamp(.6rem,1.25vw,.76rem); line-height:1.45; color:#D8D8E4}
+    .bs-logline b{color:var(--gold)}
+    .bs-logline .who{color:var(--blue); font-weight:700}
+    .bs-onemore{
+      align-self:flex-start; background:var(--red); color:#fff; transform:rotate(-3deg);
+      font-family:'Anton',sans-serif; font-size:clamp(.7rem,1.6vw,1rem); letter-spacing:1px;
+      padding:3px 10px; box-shadow:3px 3px 0 #fff; text-transform:uppercase;
+    }
+    .bs-weak{
+      margin-top:auto; background:#0B0B0E; border:2px solid var(--red); padding:6px 9px;
+      transform:rotate(-2deg);
+    }
+    .bs-weak .wt{font-family:'Anton',sans-serif; font-size:clamp(.68rem,1.5vw,.92rem); text-transform:uppercase; line-height:1.15}
+    .bs-weak .wv{font-family:'Anton',sans-serif; font-size:clamp(.8rem,1.9vw,1.15rem); color:var(--gold); text-transform:uppercase; line-height:1.1}
+    .bs-weak .wp{font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:clamp(.58rem,1.2vw,.72rem); color:var(--muted)}
+    .bs-panel{
+      position:absolute; left:35%; bottom:4%; z-index:5; width:38%; max-height:44%;
+      overflow-y:auto; background:rgba(8,8,12,.94); border:1.5px solid var(--line);
+      border-left:6px solid var(--red); padding:9px 12px;
+      font-size:clamp(.68rem,1.35vw,.82rem); line-height:1.55; color:#DEDEE9;
+    }
+    .bs-panel h3{font-family:'Anton',sans-serif; letter-spacing:.6px; text-transform:uppercase; font-size:clamp(.72rem,1.5vw,.9rem); color:#fff; margin-bottom:4px}
+    .bs-panel ol,.bs-panel ul{padding-left:18px}
+    .bs-panel li{margin-bottom:3px}
+    .bs-panel .note{color:var(--muted); font-size:.92em; margin-top:6px}
+    .bs-panel .dl-btn{display:inline-block; margin-top:8px; background:var(--red); color:#fff; text-decoration:none; font-family:'Anton',sans-serif; letter-spacing:1px; padding:8px 16px; transform:skewX(-10deg)}
+    .bs-panel .shot-gap{border:2px dashed #3A3A4C; padding:14px 10px; text-align:center; color:var(--muted); font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:.85em}
+  }
+
+  .dossier{background:var(--panel); border:1.5px solid var(--line); border-top:4px solid var(--red); padding:12px}
+  .dossier h3{font-family:'Anton',sans-serif; font-size:.95rem; letter-spacing:.8px; text-transform:uppercase; margin-bottom:8px}
+  .spec{width:100%; border-collapse:collapse; font-size:.8rem}
+  .spec td{padding:6px 4px; border-bottom:1px solid var(--line); vertical-align:top}
+  .spec tr:last-child td{border-bottom:none}
+  .spec .k{color:var(--muted); font-family:'Chakra Petch',sans-serif; font-weight:700; width:44%}
+  .spec .v{text-align:right; font-weight:700}
+  .log-box{margin-top:14px; background:#000; border:1.5px solid var(--line); padding:12px}
+  .log-box h3{font-family:'Anton',sans-serif; font-size:.88rem; letter-spacing:.8px; text-transform:uppercase; margin-bottom:8px; color:var(--red-bright)}
+  .log-box li{list-style:none; font-family:'Chakra Petch',sans-serif; font-weight:600; font-size:.8rem; padding:5px 0; border-bottom:1px dashed #2A2A38}
+  .log-box li:last-child{border-bottom:none}
+  .log-box li b{color:var(--gold)}
+  .feat-greet{font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:1rem; color:var(--gold); min-height:1.4em; margin-top:2px}
+  .hk-caret{display:inline-block; width:9px; height:1.05em; background:var(--red-bright); margin-left:3px; vertical-align:text-bottom; animation:hkblink 0.8s steps(1) infinite}
+  @keyframes hkblink{50%{opacity:0}}
+  .report-box{margin-top:14px; background:#000; border:1.5px solid var(--line); padding:12px}
+  .report-box h3{font-family:'Anton',sans-serif; font-size:.88rem; letter-spacing:.8px; text-transform:uppercase; margin-bottom:4px; color:var(--red-bright)}
+  .report-box .rep-sub{font-family:'Chakra Petch',sans-serif; font-size:.72rem; color:var(--muted); margin-bottom:9px}
+  .rep-grid{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+  .rep-btn{font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:.78rem; background:#14141C; color:#E8E8F0; border:1.5px solid var(--line); padding:8px 6px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:6px}
+  .rep-btn .cnt{background:#26262F; color:var(--gold); padding:1px 7px; font-size:.74rem}
+  .rep-btn:active{transform:scale(.97)}
+  .rep-btn.voted{border-color:var(--gold); background:#2A2410}
+  .rep-btn:disabled{cursor:default; opacity:.85}
+  .rep-total{font-family:'Chakra Petch',sans-serif; font-size:.72rem; color:var(--muted); margin-top:8px}
+  .bs-report{margin-top:10px; transform:skewX(3deg)}
+  .bs-report .rep-grid{grid-template-columns:1fr 1fr}
+
+  footer{border-top:3px solid var(--red); background:#08080B; padding:16px 14px 22px; text-align:center}
+  footer .f-title{font-family:'Anton',sans-serif; letter-spacing:1px; font-size:.9rem}
+  footer p{color:var(--muted); font-size:.75rem; margin-top:5px; line-height:1.6}
+  footer b{color:#fff}
+
+  @media (max-width:920px){
+    .home-grid,.detail-grid{grid-template-columns:1fr}
+    .featured{clip-path:none}
+  }
+  @media (max-width:640px){
+    .rail-btn{min-height:28px; padding:3px 8px}
+    .rb-name{font-size:.72rem}
+    .panel-grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:8px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:8px}
+  }
+  @media (max-width:560px){
+    .site-name{font-size:1.02rem}
+    .logo{font-size:1.1rem; padding:4px 9px}
+    .search-wrap{margin-left:0; max-width:100%; flex-basis:100%}
+    .feat-inner{grid-template-columns:92px minmax(0,1fr); gap:10px}
+    .feat-title{font-size:1.12rem}
+    .cover .cov-title{font-size:.7rem}
+    .hero-split{grid-template-columns:92px minmax(0,1fr); gap:10px; padding:10px}
+    .d-title{font-size:1.12rem}
+    .filters,.wrap{padding-left:10px; padding-right:10px}
+    header{padding:8px 10px}
+    .cmd-stack{max-width:100%}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important}
+  }
+
+  /* === Popup sambutan saat masuk situs === */
+  .hk-welcome{position:fixed; inset:0; z-index:999; display:none; align-items:center; justify-content:center; background:rgba(5,5,8,.82); padding:18px}
+  .hk-welcome.show{display:flex}
+  .hk-welcome-card{background:var(--panel); border:1.5px solid var(--line); border-top:5px solid var(--red); max-width:520px; width:100%; padding:22px 22px 18px; box-shadow:10px 10px 0 rgba(230,0,18,.35); transform:rotate(-.4deg)}
+  .hk-welcome-kicker{font-family:'Chakra Petch',sans-serif; font-size:.68rem; font-weight:700; letter-spacing:2px; color:var(--red-bright); margin-bottom:6px}
+  .hk-welcome-title{font-family:'Anton',sans-serif; font-size:1.55rem; line-height:1.1; margin-bottom:10px}
+  .hk-welcome-body{font-size:.9rem; line-height:1.6; color:#E8E8EE}
+  .hk-welcome-body p{margin-bottom:9px}
+  .hk-welcome-body b{color:#fff}
+  .hk-welcome-btn{margin-top:8px; width:100%; background:var(--red); color:#fff; border:none; font-family:'Anton',sans-serif; font-size:1.05rem; letter-spacing:1px; padding:13px 10px; cursor:pointer; transform:skewX(-8deg)}
+  .hk-welcome-btn span{display:inline-block; transform:skewX(8deg)}
+  </style>
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+
+</head>
+<body>
+<div class='no-items section' id='hk-hidden-section'></div>
+<div aria-modal='true' class='hk-welcome' id='hk-welcome' role='dialog'>
+<div class='hk-welcome-card'>
+<div class='hk-welcome-kicker'>HYUSEKYOTAID // PESAN PEMBUKA</div>
+<div class='hk-welcome-title'>SELAMAT DATANG, PLAYER!</div>
+<div class='hk-welcome-body'>
+<p>Main game pakai Bahasa Indonesia bikin cerita lebih gampang dipahami tanpa harus sibuk menerjemahkan dialog. Tinggal main dan nikmati ceritanya.</p>
+<p>Tapi, sesekali coba juga versi Inggrisnya. Zaman sekarang, kemampuan bahasa Inggris itu penting. Nggak ada salahnya belajar sedikit demi sedikit, apalagi lewat game yang kamu suka.</p>
+<p>Patch ini cuma alternatif, bukan pengganti versi aslinya. Selamat bermain!</p>
+</div>
+<button class='hk-welcome-btn' id='hk-welcome-btn' type='button'><span>SIAP, TAKE YOUR PATCH!</span></button>
+</div>
+</div>
+<header>
+<button aria-label='Kembali ke home' class='brand' id='brand-home' type='button'>
+<span class='logo'><span>HK</span></span>
+<span>
+<span class='site-name'>HyuseKyotakaID</span><br/>
+<span class='site-sub'><b>TAKE YOUR PATCH</b> // GAME TRANSLATION HUB</span>
+</span>
+</button>
+<div class='search-wrap'>
+<div class='search-box'>
+<input aria-label='Cari game atau patch' id='search' placeholder='Cari game atau patch...' type='text'/>
+<span class='search-ico'>&#8981;</span>
+</div>
+</div>
+</header>
+<!-- ================= HOME ================= -->
+<div id='home-view'>
+<div class='wrap'>
+<div class='home-grid'>
+<section>
+<div class='featured' id='featured'></div>
+<button class='big-download' id='big-download' type='button'>TAKE YOUR PATCH // DOWNLOAD</button>
+<p style='margin-top:9px; text-align:center; font-family:&#39;Chakra Petch&#39;,sans-serif; font-weight:700; font-size:.8rem; color:var(--muted)'>Biasakan membaca &#8212; cek dulu <span style='color:var(--gold)'>Cara Pasang</span> & <span style='color:var(--gold)'>Info Game</span> di detail setiap game sebelum download.</p>
+</section>
+<aside class='side-stack'>
+<div class='calling-card'>
+<h3>Calling Card // Dukung Penerjemah</h3>
+<p>Semua patch di sini gratis dan akan selalu gratis.</p>
+<p style='margin-top:6px'>Kalau patch ini bikin petualanganmu makin seru, traktir penerjemahnya segelas <b style='color:#1DB954'>Cendol</b> di Trakteer &#8212; mulai Rp5.000 aja. Dukunganmu yang bikin proyek terjemahan berikutnya terus jalan!</p>
+<a class='cc-btn' href='https://trakteer.id/hyuse_kyotaka' rel='noopener' target='_blank'>KIRIM CENDOL DI TRAKTEER</a>
+</div>
+</aside>
+</div>
+<div class='section-head'>
+<h2>Arsip Platform</h2>
+<span class='cnt'>Klik platform &#8212; gamenya tampil di bawah</span>
+</div>
+<div class='browser'>
+<div class='rail' id='platform-rail'></div>
+<div class='panel-grid' id='platform-panel'></div>
+</div>
+<div class='section-head'>
+<h2>Arsip Genre</h2>
+<span class='cnt'>Klik genre &#8212; gamenya tampil di bawah</span>
+</div>
+<div class='browser'>
+<div class='rail' id='genre-rail'></div>
+<div class='panel-grid' id='genre-panel'></div>
+</div>
+<div class='section-head'>
+<h2>Coming Soon</h2>
+<span class='cnt'>Sedang antri diterjemahkan</span>
+</div>
+<table class='soon-table'>
+<tr><th>Game</th><th>Platform</th><th>Peminat</th></tr>
+<tr><td>Tales of Phantasia</td><td class='plat'>PS1</td><td class='vote'><button class='soon-btn' data-soon='tales-of-phantasia' type='button'>Mau Ini!<span class='cnt'>&#8230;</span></button></td></tr>
+<tr><td>Tales of the Abyss</td><td class='plat'>PS2 / 3DS</td><td class='vote'><button class='soon-btn' data-soon='tales-of-the-abyss' type='button'>Mau Ini!<span class='cnt'>&#8230;</span></button></td></tr>
+<tr><td>Fire Emblem Fates</td><td class='plat'>3DS</td><td class='vote'><button class='soon-btn' data-soon='fire-emblem-fates' type='button'>Mau Ini!<span class='cnt'>&#8230;</span></button></td></tr>
+<tr><td>Fire Emblem: Shadow Dragon</td><td class='plat'>NDS</td><td class='vote'><button class='soon-btn' data-soon='fire-emblem-shadow-dragon' type='button'>Mau Ini!<span class='cnt'>&#8230;</span></button></td></tr>
+<tr><td>Suikoden V</td><td class='plat'>PS2</td><td class='vote'><button class='soon-btn' data-soon='suikoden-v' type='button'>Mau Ini!<span class='cnt'>&#8230;</span></button></td></tr>
+<tr><td>Senritsu no Stratus</td><td class='plat'>PSP</td><td class='vote'><button class='soon-btn' data-soon='senritsu-no-stratus' type='button'>Mau Ini!<span class='cnt'>&#8230;</span></button></td></tr>
+<tr><td>Sora no Kiseki 3rd Evolution</td><td class='plat'>PS VITA</td><td class='vote'><button class='soon-btn' data-soon='sora-no-kiseki-3rd-evolution' type='button'>Mau Ini!<span class='cnt'>&#8230;</span></button></td></tr>
+<tr class='more'><td colspan='3'>&#8230;dan masih banyak lagi</td></tr>
+</table>
+<p class='soon-note'>Semua game di daftar ini sudah berhasil ditemukan teks dialognya. Artinya, sekarang tinggal masuk tahap penerjemahan. Satu per satu bakal mulai dikerjakan dan nantinya masuk ke katalog.</p>
+<p class='soon-note'>Jadi, pantau terus perkembangannya. Siapa tahu game favoritmu jadi salah satu yang segera diterjemahkan!</p>
+<div class='fb-card'>
+<h3>Komunitas Facebook</h3>
+<p>Gabung komunitas kami di Facebook biar nggak ketinggalan pemberitahuan: game apa saja yang akan di-upload, progres terjemahan terbaru, dan info rilis berikutnya &#8212; semua diumumkan di sana lebih dulu.</p>
+<a class='fb-btn' href='https://www.facebook.com/people/My-Youth-Romantic-Comedy-Is-Wrong-As-I-Expected/100069668132489/' rel='noopener' target='_blank'>KUNJUNGI KOMUNITAS FACEBOOK</a>
+</div>
+</div>
+</div>
+<!-- ================= LIST (isi arsip) ================= -->
+<div id='list-view' style='display:none'>
+<div class='wrap'>
+<button class='back-btn' id='list-back' type='button'><span>&#9664; KEMBALI KE ARSIP</span></button>
+<div class='section-head'>
+<h2 id='list-title'>Arsip</h2>
+<span class='cnt' id='list-count'></span>
+</div>
+<div class='grid' id='list-grid'></div>
+</div>
+</div>
+<!-- ================= DETAIL ================= -->
+<div id='detail-view'>
+<div class='wrap'>
+<button class='back-btn' id='back-btn' type='button'><span>&#9664; KEMBALI KE ARSIP</span></button>
+<div class='detail-grid'>
+<section class='hero-card'>
+<div class='hero-top'>
+<span class='turn-badge' id='d-turn'></span>
+<span class='weak-badge' id='d-weak'></span>
+</div>
+<div class='hero-split'>
+<div class='cover' id='d-cover'></div>
+<div>
+<div class='d-genre' id='d-genre'></div>
+<h1 class='d-title' id='d-title'></h1>
+<div class='stat-bars'>
+<div class='bar-row'>
+<span class='bar-key'>TRANS</span>
+<div class='bar-track'><div class='bar-fill' id='d-trans-bar'></div></div>
+<span class='bar-val' id='d-trans-val'></span>
+</div>
+<div class='bar-row'>
+<span class='bar-key blue'>QA</span>
+<div class='bar-track'><div class='bar-fill blue' id='d-qa-bar'></div></div>
+<span class='bar-val' id='d-qa-val'></span>
+</div>
+</div>
+<p class='credit-line'>Translate by: <b>Hyuse Kyotaka</b></p>
+</div>
+</div>
+<div class='cmd-zone'>
+<div class='cmd-label'><span>Command // Pilih Aksi</span><span class='ver' id='d-version'></span></div>
+<div class='cmd-stack' id='cmd-stack'></div>
+<div class='cmd-panel' id='cmd-panel'></div>
+</div>
+</section>
+<aside>
+<div class='dossier'>
+<h3>Patch Dossier</h3>
+<table class='spec'><tbody id='d-spec'></tbody></table>
+</div>
+<div class='log-box'>
+<h3>Info Game</h3>
+<ul id='d-info'></ul>
+</div>
+<div class='report-box'>
+<h3>Laporan Patch</h3>
+<div class='rep-sub'>Sudah coba patch ini? Laporkan kondisinya:</div>
+<div class='rep-grid' id='d-report'></div>
+<div class='rep-total' id='d-report-total'></div>
+</div>
+</aside>
+</div>
+<!-- Battle stage: hanya tampil di mode landscape (&#8805;640px), gaya UI battle Persona 5 -->
+<section aria-label='Tampilan battle landscape' class='battle-stage' id='battle-stage'>
+<div class='bs-bg' id='bs-bg'>
+<div class='bs-shard' style='left:34%;top:-6%;width:120px;height:120px;transform:rotate(24deg)'></div>
+<div class='bs-shard' style='left:58%;top:58%;width:170px;height:90px;transform:rotate(-14deg)'></div>
+<div class='bs-shard' style='left:8%;top:52%;width:80px;height:80px;transform:rotate(38deg)'></div>
+</div>
+<div class='bs-banner' id='bs-banner'></div>
+<div class='bs-portrait'>
+<div class='bs-photo' id='bs-photo'></div>
+<div class='bs-name' id='bs-name'></div>
+<div class='bs-code' id='bs-code'></div>
+<div class='bs-bars'>
+<div class='bs-bar-row'>
+<span class='bs-bar-key'>TRANS</span>
+<div class='bs-bar-track'><div class='bs-bar-fill' id='bs-trans-bar'></div></div>
+<span class='bs-bar-val' id='bs-trans-val'></span>
+</div>
+<div class='bs-bar-row'>
+<span class='bs-bar-key blue'>QA</span>
+<div class='bs-bar-track'><div class='bs-bar-fill blue' id='bs-qa-bar'></div></div>
+<span class='bs-bar-val' id='bs-qa-val'></span>
+</div>
+</div>
+<p class='bs-credit'>Translate by: <b>Hyuse Kyotaka</b></p>
+</div>
+<div class='bs-commands' id='bs-commands'></div>
+<div class='bs-panel cmd-panel' id='bs-panel'></div>
+<aside class='bs-log'><div class='bs-log-inner' id='bs-log-inner'></div><div class='bs-report'><div class='rep-grid' id='bs-report'></div><div class='rep-total' id='bs-report-total'></div></div></aside>
+</section>
+<section aria-label='Pengenalan karakter' class='chars-card'>
+<div class='chars-head'>
+<h2>Pengenalan Karakter</h2>
+<span class='cnt' id='d-chars-count'></span>
+</div>
+<div id='d-chars'></div>
+</section>
+</div>
+</div>
+<footer>
+<div class='f-title'>HYUSEKYOTAKAID &#8212; TAKE YOUR PATCH</div>
+<p>Situs ini hanya membagikan <b>patch bahasa (.xdelta / .ppf)</b> &#8212; bukan base game, ISO, atau ROM.<br/>Siapkan game original milikmu sendiri untuk memasang patch. Translate by: <b>Hyuse Kyotaka</b>.</p>
+</footer>
+<script type='text/javascript'>
+  //<![CDATA[
+var PLATFORMS = ['ALL','PS1','PS2','PSP','NDS','GBA','3DS','PC','PS VITA','SNES','JAVA'];
+var GENRES = ['ALL','RPG','ADVENTURE','ACTION','HORROR','STRATEGY','SIMULATION'];
+var LANGS = ['ALL','IDN','ENG'];
+
+var GAMES = [
+ {
+  "id": "star-ocean-fd",
+  "title": "Star Ocean: First Departure",
+  "platform": "PSP",
+  "genre": "RPG",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "v5 FINAL",
+  "size": "XDELTA / 7,3 MB",
+  "status": "PATCH READY",
+  "base": "ISO Star Ocean: First Departure (PSP) USA milik sendiri — Game ID: ULUS-10374",
+  "gid": "ULUS-10374",
+  "hue": 210,
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1uf0.jpg",
+  "short": "SO",
+  "desc": "Remake PSP dari Star Ocean pertama: kisah Roddick Farrence dari planet Roak yang terseret perjalanan lintas waktu dan galaksi bersama kru kapal luar angkasa.",
+  "synopsis": "Roddick, Millie, dan Dorne terkena wabah penyakit membatu di Roak. Pencarian obat membawa mereka bertemu awak kapal Terran, Ronyx dan Ilia, lalu melakukan perjalanan waktu 300 tahun ke masa lalu untuk menghentikan sumber wabah sebelum mengubah takdir planet mereka.",
+  "chars": [
+   {
+    "name": "Roddick Farrence",
+    "role": "Protagonis, pendekar Fellpool",
+    "desc": "Pemuda dari desa Kratus di planet Roak yang berangkat mencari obat bagi wabah yang mengubah warga desanya menjadi batu.",
+    "img": "https://pickaquest.net/wp-content/uploads/2019/11/2510225dd6a8593a0850.61777682-Star-Ocean-First-Depature-R_Character-Artwork_Roddick-1024x768.png",
+    "hue": 210
+   },
+   {
+    "name": "Millie Chliette",
+    "role": "Penyembuh, teman masa kecil",
+    "desc": "Gadis Fellpool teman masa kecil Roddick dari Kratus yang ikut berpetualang dan bertarung memakai tongkat serta sihir penyembuh.",
+    "img": "https://assets.rpgsite.net/images/images/000/082/912/article/Star-Ocean_Character-Art-Millie-Compare.png",
+    "hue": 250
+   },
+   {
+    "name": "Ilia Silvestri",
+    "role": "Perwira Federasi Bumi",
+    "desc": "Perwira Federasi Bumi dari abad ke-29 yang kapalnya jatuh di planet Roak dan kemudian bergabung dengan kelompok Roddick.",
+    "img": "https://assets.rpgsite.net/images/images/000/082/891/original/Star-Ocean_Character-Art-Ilia-FD.png",
+    "hue": 290
+   }
+  ],
+  "note": "Dialog boleh panjang — mesin reinsert mengurus muatnya. Menu tetap pendek mengikuti slot aslinya.",
+  "shots": [
+   "https://lh3.googleusercontent.com/d/10Z9jpu59mS-odGy2QQp1qNL1hU2bbFkG=w1280",
+   "https://lh3.googleusercontent.com/d/1HbnM8jdJXj61tTqr1TpTXK5rNZTB-d2d=w1280",
+   "https://lh3.googleusercontent.com/d/19hrkJKMAwBbDAgilivPZj6MvyuZaBoIU=w1280"
+  ],
+  "dl": "https://ouo.io/ayRqDs8",
+  "install": [
+   "Siapkan ISO Star Ocean: First Departure versi ULUS-10374 (USA), dump dari UMD milikmu sendiri.",
+   "Di Android install UniPatcher dari Play Store. Di PC pakai Delta Patcher.",
+   "Pilih file StarOceanFD_ID_v5.xdelta sebagai patch, ISO game sebagai file sumber.",
+   "Terapkan patch, simpan hasil sebagai ISO baru.",
+   "Mainkan ISO hasil patch di PPSSPP atau PSP ber-CFW."
+  ]
+ },
+ {
+  "id": "jeanne-darc",
+  "title": "Jeanne d'Arc",
+  "platform": "PSP",
+  "genre": "STRATEGY",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "v2",
+  "size": "XDELTA / —",
+  "status": "PATCH READY",
+  "base": "ISO Jeanne d'Arc UCUS-98700 USA v1.00 milik sendiri",
+  "gid": "UCUS-98700",
+  "hue": 265,
+  "cover": "https://cdn.mobygames.com/f78b13da-abcb-11ed-87d1-02420a000197.webp",
+  "short": "JD",
+  "desc": "Strategy RPG Level-5 tentang Jeanne, gadis Prancis yang memimpin perlawanan melawan Inggris dalam Perang Seratus Tahun — dengan sentuhan fantasi dan armlet sihir.",
+  "synopsis": "Prancis abad ke-15 diduduki Inggris. Jeanne, gadis desa Domrémy, menemukan gelang sihir yang memberinya kekuatan berubah wujud. Bersama Liane, Roger, dan kawan-kawan, ia mengangkat senjata membebaskan Prancis dari Raja Henry VI dan iblis di balik takhta.",
+  "chars": [
+   {
+    "name": "Jeanne",
+    "role": "Protagonis, pemimpin pasukan Prancis",
+    "desc": "Gadis desa Domrémy yang menerima gelang lengan misterius dan mendengar suara dari langit, lalu memimpin perjuangan Prancis melawan Inggris dan pasukan iblis.",
+    "img": "https://www.level5.co.jp/products/jeannedarc/image/character/01/bg.jpg",
+    "hue": 265
+   },
+   {
+    "name": "Liane",
+    "role": "Sahabat seperjuangan Jeanne",
+    "desc": "Gadis lembut dari Domrémy, sahabat masa kecil Jeanne yang ikut berperang di sisinya dan sempat mewarisi gelang lengan Jeanne.",
+    "img": "https://www.level5.co.jp/products/jeannedarc/image/character/01/bg2.jpg",
+    "hue": 305
+   },
+   {
+    "name": "Roger",
+    "role": "Pendekar amnesia, rekan Jeanne",
+    "desc": "Pemuda amnesia yang ditemukan ayah Jeanne di dekat Domrémy dan menjadi salah satu rekan seperjuangan terkuat Jeanne dengan pedangnya.",
+    "img": "https://www.level5.co.jp/products/jeannedarc/image/character/01/bg4.jpg",
+    "hue": 345
+   }
+  ],
+  "note": "Patch final sedang tahap reinsert dari teks hasil review. Watermark Translate by: Hyuse Kyotaka akan tampil di menu utama.",
+  "shots": [
+   "https://lh3.googleusercontent.com/d/12HDV71eOsN1ZnB9XJerkdKUk8q5lu7dT=w1280",
+   "https://lh3.googleusercontent.com/d/1xWRIZehbT7Ni_RltgHxm2sm6bqMT1G4c=w1280"
+  ],
+  "dl": "https://ouo.io/Ojq2Uvc",
+  "install": [
+   "Siapkan ISO Jeanne d'Arc versi UCUS-98700 (USA), dump dari UMD milikmu sendiri.",
+   "Di Android install UniPatcher dari Play Store. Di PC pakai Delta Patcher.",
+   "Pilih file JeanneDArc_ID_v2.xdelta sebagai patch, ISO game sebagai file sumber.",
+   "Terapkan patch, simpan hasil sebagai ISO baru.",
+   "Mainkan ISO hasil patch di PPSSPP atau PSP ber-CFW."
+  ]
+ },
+ {
+  "id": "dragon-quest-ix",
+  "title": "Dragon Quest IX: Sentinels of the Starry Skies",
+  "platform": "NDS",
+  "genre": "RPG",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "v1.0",
+  "size": "XDELTA / 2,0 MB",
+  "status": "PATCH READY",
+  "base": "ROM Dragon Quest IX (USA) versi Complete 1.1 hack milik sendiri — Game ID: NTR-YDQE-USA",
+  "gid": "NTR-YDQE-USA",
+  "hue": 200,
+  "short": "DQIX",
+  "cover": "https://upload.wikimedia.org/wikipedia/en/b/bb/DragonQuestIXBoxArtJP.png",
+  "desc": "RPG Level-5 dan Square Enix: kamu adalah Celestrian, malaikat penjaga yang jatuh dari Observatory ke dunia manusia dan kehilangan sayap serta halonya.",
+  "synopsis": "Setelah pohon dunia Yggdrasil diserang, sang Celestrian jatuh ke desa Angel Falls tanpa kekuatan. Untuk kembali ke Observatory, ia mengumpulkan benevolence dari manusia yang dibantunya — sambil menguak nasib para Celestrian yang hilang.",
+  "note": "Publisher: Square Enix • Developer: Level-5 • Region: USA • Format: ROM NDS • Game ID: NTR-YDQE-USA",
+  "chars": [
+   {
+    "name": "Hero (Celestrian)",
+    "role": "Protagonis, malaikat penjaga",
+    "desc": "Celestrian penjaga desa Angel Falls yang jatuh dari Observatory ke dunia manusia, kehilangan sayap dan halonya, lalu berkelana mengumpulkan benevolence dari manusia.",
+    "img": "https://files.vgtimes.com/gallery/main/146557/1579970039_9119.webp",
+    "hue": 200
+   },
+   {
+    "name": "Erinn",
+    "role": "Pengelola penginapan Angel Falls",
+    "desc": "Gadis pengelola penginapan di Angel Falls yang menolong sang Hero setelah jatuh dari langit dan kemudian menjalankan penginapan Quester's Rest di Stornway.",
+    "img": "https://dragonquest-wiki.com/images/thumb/5/55/DQIX_Erinn.png/220px-DQIX_Erinn.png",
+    "hue": 240
+   },
+   {
+    "name": "Patty",
+    "role": "Pengelola pesta petualang",
+    "desc": "Wanita pengelola tempat perencanaan party di penginapan Quester's Rest, Stornway, yang mengatur pembentukan kelompok petualang sang Hero.",
+    "img": "https://www.mariowiki.com/images/archive/c/cc/20241023195919%21Patty_FS.png?25336",
+    "hue": 280
+   }
+  ],
+  "shots": [
+   "https://lh3.googleusercontent.com/d/1dah9mTpGYeDSRRy1qABzhLMzskk7ljqM=w1280",
+   "https://lh3.googleusercontent.com/d/1y2gICvwOsxL6YEht2cDNVQkHFf-KLbju=w1280",
+   "https://lh3.googleusercontent.com/d/1BziiM8clNrWRBxGDtGp_65qHwqp1EJpy=w1280",
+   "https://lh3.googleusercontent.com/d/1Qi1DlJYmjU4gUtbtUKh3UGpmJK7vD_CU=w1280"
+  ],
+  "dl": "https://ouo.io/PTSbL8",
+  "install": [
+   "Siapkan ROM Dragon Quest IX (USA, YDQE) versi Complete 1.1 — patch ini dibuat persis untuk ROM itu.",
+   "Di Android install UniPatcher dari Play Store. Di PC pakai Delta Patcher.",
+   "Pilih file DragonQuestIX_ID_v1.xdelta sebagai patch, ROM .nds sebagai file sumber.",
+   "Terapkan patch, simpan hasil sebagai ROM baru.",
+   "Mainkan di emulator NDS (melonDS/DeSmuME/DraStic) atau flashcart."
+  ]
+ },
+ {
+  "id": "fire-emblem-echoes",
+  "title": "Fire Emblem Echoes: Shadows of Valentia",
+  "platform": "3DS",
+  "genre": "STRATEGY",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "Patch IDN",
+  "size": "—",
+  "status": "PATCH READY",
+  "base": "ROM decrypted Fire Emblem Echoes (3DS) USA milik sendiri — Title ID: 00040000001B4000",
+  "gid": "00040000001B4000",
+  "hue": 15,
+  "short": "FE ECHOES",
+  "cover": "https://upload.wikimedia.org/wikipedia/en/9/98/Fire_Emblem_Echoes_cover.png",
+  "desc": "Remake Fire Emblem Gaiden (1992): strategy RPG dengan eksplorasi dungeon dan dua pasukan yang berjalan beriringan di benua Valentia.",
+  "synopsis": "Alm dan Celica, sahabat masa kecil dari desa Ram, terseret perang antara Rigel dan Zofia. Alm memimpin pasukan pembebasan, Celica berziarah mencari dewi Mila — dua jalan yang perlahan menuju kebenaran yang sama.",
+  "note": "Publisher: Nintendo • Developer: Intelligent Systems • Region: USA • Format: Decrypted • Game ID: 00040000001B4000",
+  "chars": [
+   {
+    "name": "Alm",
+    "role": "Protagonis, pemimpin Deliverance",
+    "desc": "Pemuda dari desa Ram yang bergabung dengan pasukan Deliverance dan memimpin pembebasan Zofia dari cengkeraman kekaisaran Rigel.",
+    "img": "https://tanasmanor.net/sites/fe15/assets/images/home/character-alm.png",
+    "hue": 15
+   },
+   {
+    "name": "Celica",
+    "role": "Protagonis, pendeta Mila",
+    "desc": "Pendeta dewi Mila yang meninggalkan biara Novis untuk berziarah ke Kuil Mila dan mencari tahu sebab hilangnya sang dewi.",
+    "img": "https://tanasmanor.net/sites/fe15/assets/images/overview/heroes-red-celica.png",
+    "hue": 55
+   },
+   {
+    "name": "Lukas",
+    "role": "Ksatria tombak Deliverance",
+    "desc": "Anggota Deliverance yang tenang dan sopan, prajurit tombak yang datang ke desa Ram dan merekrut Alm ke dalam pasukan.",
+    "img": "https://www.animecharactersdatabase.com/uploads/chars/36226-730624040.png",
+    "hue": 95
+   }
+  ],
+  "shots": [
+   "https://lh3.googleusercontent.com/d/1ZUva9Xb_P9_XMzAdrIJdQ8PyQzNgcCDW=w1280",
+   "https://lh3.googleusercontent.com/d/1uqZ0BQKPRkRfoIjF9wsgAW2FNYL0G8n0=w1280",
+   "https://lh3.googleusercontent.com/d/1SX_NIBiWN60t-dOdGQxVaZbPZS98FM7u=w1280",
+   "https://lh3.googleusercontent.com/d/1igIlDraszBEnoaUsYHY73d2n71j7aWV2=w1280"
+  ],
+  "dl": "https://ouo.io/UKHPqq",
+  "install": [
+   "Ekstrak zip patch. Isinya folder romfs untuk Title ID 00040000001B4000 (versi USA).",
+   "3DS asli (Luma3DS): salin folder 00040000001B4000 ke SD:/luma/titles/, lalu aktifkan \"Enable game patching\" di konfigurasi Luma (tahan SELECT saat boot).",
+   "Emulator Citra/Azahar: wajib pakai ROM decrypted — klik kanan game, Open Mods Location, lalu salin isi zip ke folder mod game ini.",
+   "Jalankan game seperti biasa — teks sudah Bahasa Indonesia."
+  ]
+ },
+ {
+  "id": "pokemon-x",
+  "title": "Pokémon X",
+  "platform": "3DS",
+  "genre": "RPG",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "Patch IDN",
+  "size": "—",
+  "status": "PATCH READY",
+  "base": "ROM decrypted Pokémon X (3DS) USA milik sendiri — Title ID: 0004000000055D00",
+  "gid": "0004000000055D00",
+  "hue": 220,
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1z8y.jpg",
+  "short": "PKMN X",
+  "rname": "Pokémon X",
+  "desc": "Pokémon generasi keenam di region Kalos: petualangan 3D pertama seri utama, memperkenalkan Mega Evolution dan Pokémon legendaris Xerneas.",
+  "synopsis": "Dari Vaniville Town, kamu dan empat sahabatmu berkeliling Kalos mengumpulkan lencana gym. Di balik perjalanan itu, Team Flare menyiapkan senjata kuno untuk \"membersihkan\" dunia — dan kuncinya adalah Xerneas, Pokémon legendaris pemberi kehidupan.",
+  "note": "",
+  "chars": [
+   {
+    "name": "Calem",
+    "role": "Protagonis pria / rival",
+    "desc": "Karakter pemain pria asal Vaniville Town yang menjadi rival utama pemain jika memilih karakter perempuan.",
+    "img": "https://www.pokepedia.fr/images/6/66/Kalem-XY.png",
+    "hue": 220
+   },
+   {
+    "name": "Serena",
+    "role": "Protagonis wanita / rival",
+    "desc": "Karakter pemain wanita asal Vaniville Town yang menjadi rival utama pemain jika memilih karakter pria, dan mengajari cara menangkap Pokémon.",
+    "img": "https://www.pokepedia.fr/images/7/72/Serena-XY.png",
+    "hue": 260
+   },
+   {
+    "name": "Shauna",
+    "role": "Sahabat dan rival pemain",
+    "desc": "Gadis ceria anggota kelompok sahabat pemain yang berkeliling Kalos demi mengumpulkan kenangan perjalanan.",
+    "img": "https://www.pokepedia.fr/images/9/9f/Sannah-XY.png",
+    "hue": 300
+   }
+  ],
+  "dl": "https://ouo.io/yPezpO",
+  "install": [
+   "Ekstrak zip patch. Isinya folder romfs untuk Title ID 0004000000055D00 (versi USA).",
+   "3DS asli (Luma3DS): salin folder 0004000000055D00 ke SD:/luma/titles/, lalu aktifkan \"Enable game patching\" di konfigurasi Luma (tahan SELECT saat boot).",
+   "Emulator Citra/Azahar: wajib pakai ROM decrypted — klik kanan game, Open Mods Location, lalu salin isi zip ke folder mod game ini.",
+   "Jalankan game seperti biasa — teks sudah Bahasa Indonesia."
+  ]
+ },
+ {
+  "id": "harvest-moon-anb",
+  "title": "Harvest Moon 3D: A New Beginning",
+  "platform": "3DS",
+  "genre": "SIMULATION",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "Patch IDN",
+  "size": "—",
+  "status": "PATCH READY",
+  "base": "ROM decrypted Harvest Moon: A New Beginning (3DS) USA milik sendiri — Title ID: 00040000000A5900",
+  "gid": "00040000000A5900",
+  "hue": 100,
+  "cover": "https://upload.wikimedia.org/wikipedia/en/e/e9/Harvest_Moon_-_A_New_Beginning_Coverart.jpg",
+  "short": "HM",
+  "rname": "Harvest Moon: ANB",
+  "desc": "Simulasi bertani di Echo Village: bangun kembali desa yang sepi dengan bertani, beternak, dan memancing penduduk baru pindah masuk.",
+  "synopsis": "Echo Village hampir kosong ditinggal penduduknya. Sebagai petani baru, kamu menanam, merawat hewan, mengikuti festival, dan merenovasi desa sedikit demi sedikit sampai keluarga-keluarga baru mau menetap dan desa hidup lagi.",
+  "note": "",
+  "chars": [
+   {
+    "name": "Neil",
+    "role": "Bachelor, penjual hewan ternak",
+    "desc": "Pemilik toko Neil's Animals di Echo Village yang menjual ternak dan perlengkapan hewan, berwatak dingin tetapi sangat menyayangi hewan.",
+    "img": "https://static.wikitide.net/ranchstorywiki/7/76/Ch_Neil_%28Harvest_Moon_A_New_Beginning%29.png",
+    "hue": 100
+   },
+   {
+    "name": "Iroha",
+    "role": "Bachelorette, pandai besi desa",
+    "desc": "Satu-satunya pandai besi di Echo Village, berasal dari keluarga pandai besi dan bertekad sukses dengan bengkel tempanya sendiri.",
+    "img": "https://static.wikitide.net/ranchstorywiki/9/9c/Ch_Iroha_%28Harvest_Moon_A_New_Beginning%29.png",
+    "hue": 140
+   },
+   {
+    "name": "Emma",
+    "role": "Pengurus pengiriman hasil panen",
+    "desc": "Ibu dari Yuri yang mengurus kotak pengiriman hasil panen di Echo Village dan berwatak keibuan serta pekerja keras.",
+    "img": "https://static.wikitide.net/ranchstorywiki/c/c1/Ch_Emma_%28Harvest_Moon_A_New_Beginning%29.png",
+    "hue": 180
+   }
+  ],
+  "dl": "https://ouo.io/dw7ygi",
+  "install": [
+   "Ekstrak zip patch. Isinya folder romfs untuk Title ID 00040000000A5900 (versi USA).",
+   "3DS asli (Luma3DS): salin folder 00040000000A5900 ke SD:/luma/titles/, lalu aktifkan \"Enable game patching\" di konfigurasi Luma (tahan SELECT saat boot).",
+   "Emulator Citra/Azahar: wajib pakai ROM decrypted — klik kanan game, Open Mods Location, lalu salin isi zip ke folder mod game ini.",
+   "Jalankan game seperti biasa — teks sudah Bahasa Indonesia."
+  ]
+ },
+ {
+  "id": "story-of-seasons",
+  "title": "Story of Seasons",
+  "platform": "3DS",
+  "genre": "SIMULATION",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "Patch IDN",
+  "size": "—",
+  "status": "PATCH READY",
+  "base": "ROM decrypted Story of Seasons (3DS) USA milik sendiri — Title ID: 0004000000142100",
+  "gid": "0004000000142100",
+  "hue": 130,
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2xl4.jpg",
+  "short": "SOS",
+  "rname": "Story of Seasons",
+  "desc": "Simulasi bertani penerus sejati seri Harvest Moon dari Marvelous: garap ladang di Oak Tree Town, berdagang dengan berbagai negeri, dan bangun kehidupan desamu.",
+  "synopsis": "Kamu mengambil alih lahan pertanian kosong di pinggir Oak Tree Town. Dengan menanam, beternak, dan berdagang lewat Trade Depot ke berbagai negara, ladang kecilmu tumbuh jadi perkebunan besar — sambil mengenal penduduk dan mungkin menemukan pasangan hidup.",
+  "note": "",
+  "chars": [
+   {
+    "name": "Raeger",
+    "role": "Bachelor, pemilik restoran",
+    "desc": "Pemilik restoran di Oak Tree Town yang mewarisi usaha kakeknya dan populer di kalangan wanita, tetapi berhati tulus.",
+    "img": "https://static.wikitide.net/ranchstorywiki/7/7f/Ch_Raeger_%28Story_of_Seasons%29.png",
+    "hue": 130
+   },
+   {
+    "name": "Fritz",
+    "role": "Bachelor, petani saingan",
+    "desc": "Petani tetangga di Oak Tree Town yang selalu optimis dan ceria, meski rencananya sering tidak berjalan mulus.",
+    "img": "https://static.wikitide.net/ranchstorywiki/0/04/Ch_Fritz_%28Story_of_Seasons%29.png",
+    "hue": 170
+   },
+   {
+    "name": "Lillie",
+    "role": "Bachelorette, pembawa ramalan cuaca",
+    "desc": "Gadis energik pembawa ramalan cuaca di stasiun TV lokal yang suka menolong warga Oak Tree Town, tetapi mudah gugup saat malu.",
+    "img": "https://static.wikitide.net/ranchstorywiki/2/24/Ch_Lillie_%28Story_of_Seasons%29.png",
+    "hue": 210
+   }
+  ],
+  "shots": [
+   "https://lh3.googleusercontent.com/d/1d5VPNfG89su5LwlLNhpDGQgqhIHfh34C=w1280",
+   "https://lh3.googleusercontent.com/d/144awB_dnElqJkKzwCWITaodh1EaSb2y-=w1280",
+   "https://lh3.googleusercontent.com/d/1WMIZPAIpXAEW6byMdveva626JZmZhwG8=w1280",
+   "https://lh3.googleusercontent.com/d/12GF8Tdljoss-spz2AyYo4pziJRI1008Y=w1280"
+  ],
+  "dl": "https://ouo.io/CQpx78",
+  "install": [
+   "Ekstrak zip patch. Isinya folder romfs untuk Title ID 0004000000142100 (versi USA).",
+   "3DS asli (Luma3DS): salin folder 0004000000142100 ke SD:/luma/titles/, lalu aktifkan \"Enable game patching\" di konfigurasi Luma (tahan SELECT saat boot).",
+   "Emulator Citra/Azahar: wajib pakai ROM decrypted — klik kanan game, Open Mods Location, lalu salin isi zip ke folder mod game ini.",
+   "Jalankan game seperti biasa — teks sudah Bahasa Indonesia."
+  ]
+ },
+ {
+  "id": "chef-rpg",
+  "title": "Chef RPG",
+  "platform": "PC",
+  "genre": "RPG",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "Patch IDN",
+  "size": "—",
+  "status": "PATCH READY",
+  "base": "Game Chef RPG (PC/Steam, Build 25290531) milik sendiri — Steam App ID: 1796790",
+  "gid": "Steam App ID: 1796790",
+  "hue": 30,
+  "short": "CHEF",
+  "cover": "https://cdn.akamai.steamstatic.com/steam/apps/1796790/library_600x900.jpg",
+  "desc": "RPG memasak: chef muda tiba di kota tepi laut untuk menghidupkan kembali restoran — berburu bahan, memancing, bertani, dan memasak untuk warga kota.",
+  "synopsis": "Kamu mewarisi restoran tua di kota pelabuhan yang hangat. Jelajahi alam liar demi bahan langka, kenal warga kota, ikuti festival, dan bangun restoran impianmu dari nol.",
+  "note": "Publisher: World 2 Studio • Developer: World 2 Studio • Region: Worldwide • Format: Digital (Steam) • Game ID: 1796790",
+  "chars": [
+   {
+    "name": "Bea",
+    "role": "Pemilik bar kota",
+    "desc": "Ibu enam anak yang mengelola bar di alun-alun White Ash Harbor dan meracik koktail yang digemari para turis.",
+    "img": "https://lh3.googleusercontent.com/d/1eJA_OmncgUWwiRDKCMOn010_PNsr6e0X=w200",
+    "hue": 30
+   },
+   {
+    "name": "Bianca",
+    "role": "Mekanik jenius Bits & Pieces",
+    "desc": "Programmer dan mekanik jenius pemilik toko Bits & Pieces yang bersikap dingin, tetapi sangat setia pada teman yang dipercayanya.",
+    "img": "https://lh3.googleusercontent.com/d/1SnTi3dTtfY3wrAS4ObLJZtrJH8DHS3SI=w200",
+    "hue": 70
+   },
+   {
+    "name": "Hasel",
+    "role": "Android penjual bubble tea",
+    "desc": "Gadis android model lama penjual bubble tea di Bubble Shack yang selalu ditemani katak peliharaannya, Boba, dan selalu berpikiran positif.",
+    "img": "https://lh3.googleusercontent.com/d/1EPGEzJ2G8XBUX4f9-_YzaenHFKryMK7R=w200",
+    "hue": 110
+   }
+  ],
+  "shots": [
+   "https://lh3.googleusercontent.com/d/1c-1E5t9pKyBuJrDG5vFeyMKDRuAG0lTR=w1280",
+   "https://lh3.googleusercontent.com/d/1vH2eYLilWZDSFPa0HL_3GwmyeqKMg9C0=w1280",
+   "https://lh3.googleusercontent.com/d/1PQOeZAO4zKGZF7ohV6-q_E04RshIxqZr=w1280"
+  ],
+  "dl": "https://ouo.io/oQwXvd",
+  "install": [
+   "Ekstrak zip patch. Isinya file resources.assets yang sudah diterjemahkan.",
+   "Buka folder instalasi Chef RPG dari Steam: Library, klik kanan game, Manage, Browse local files.",
+   "Masuk ke folder data game (Chef RPG_Data).",
+   "Cadangkan resources.assets asli, lalu timpa dengan file dari paket patch.",
+   "Jalankan game dari Steam. Untuk kembali ke Inggris, timpa lagi dengan file cadangan atau verifikasi file game di Steam."
+  ]
+ },
+ {
+  "id": "halcyon-taoyuan",
+  "title": "Halcyon Days at Taoyuan",
+  "platform": "PC",
+  "genre": "SIMULATION",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "Patch IDN",
+  "size": "—",
+  "status": "PATCH READY",
+  "base": "Game Halcyon Days at Taoyuan (PC/Steam, Build 25930170) milik sendiri — Steam App ID: 2678830",
+  "gid": "Steam App ID: 2678830",
+  "hue": 140,
+  "short": "TAOYUAN",
+  "cover": "https://cdn.akamai.steamstatic.com/steam/apps/2678830/library_600x900.jpg",
+  "desc": "Simulasi hidup santai berlatar Tiongkok kuno, terinspirasi legenda Peach Blossom Spring: lembah tersembunyi tempat hidup berjalan pelan.",
+  "synopsis": "Di lembah yang terpisah dari dunia luar, kamu membangun rumah, menggarap ladang, beternak, dan menjalin hubungan dengan penduduk — menjalani hari-hari tenang jauh dari hiruk-pikuk dunia.",
+  "note": "Publisher: BotanX, CubeGame • Developer: BotanX • Region: Worldwide • Bahasa asli: Inggris, Mandarin • Format: Digital (Steam) • Game ID: 2678830",
+  "chars": [
+   {
+    "name": "Zhang Wenchang",
+    "role": "Tetua Desa Taoyuan",
+    "desc": "Tetua bijaksana yang memimpin Desa Taoyuan dan menyambut pemain sebagai orang luar pertama yang tiba di desa yang terisolasi lebih dari seribu tahun itu.",
+    "img": "https://pub-569323f832f84244a5766b065936dc37.r2.dev/Taoyuan_NPCs/ZhangWenchang.jpeg",
+    "hue": 140
+   },
+   {
+    "name": "Su Min",
+    "role": "Warga desa, calon pasangan",
+    "desc": "Salah satu warga yang merawat pemain ketika pertama kali ditemukan tak sadarkan diri di Taoyuan, dan termasuk gadis yang bisa didekati (bachelorette).",
+    "img": "https://pub-569323f832f84244a5766b065936dc37.r2.dev/Taoyuan_NPCs/SuMin.jpeg",
+    "hue": 180
+   },
+   {
+    "name": "Liu Chulan",
+    "role": "Pedagang desa, calon pasangan",
+    "desc": "Pengelola toko dan pertukaran barang di Desa Taoyuan yang termasuk salah satu bachelorette yang bisa didekati pemain.",
+    "img": "https://pub-569323f832f84244a5766b065936dc37.r2.dev/Taoyuan_NPCs/LiuChulan.jpeg",
+    "hue": 220
+   }
+  ],
+  "dl": "https://ouo.io/zLx6yz",
+  "install": [
+   "Ekstrak zip patch. Isinya folder StreamingAssets berisi file lokalisasi terjemahan.",
+   "Buka folder instalasi game dari Steam: Library, klik kanan game, Manage, Browse local files.",
+   "Cadangkan folder StreamingAssets/aa yang asli.",
+   "Salin dan timpa folder StreamingAssets dari paket patch ke folder game.",
+   "Jalankan game dan pilih bahasa English di pengaturan — teks tampil Bahasa Indonesia."
+  ]
+ },
+ {
+  "id": "trails-from-zero-pc",
+  "title": "The Legend of Heroes: Trails from Zero",
+  "platform": "PC",
+  "genre": "RPG",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "GOG 1.14.13",
+  "size": "—",
+  "status": "PATCH READY",
+  "base": "Game Trails from Zero (PC/GOG v1.14.13) milik sendiri — GOG ID: 1342742250",
+  "gid": "GOG ID: 1342742250",
+  "hue": 205,
+  "short": "ZERO",
+  "cover": "https://cdn.akamai.steamstatic.com/steam/apps/1668510/library_600x900.jpg",
+  "desc": "Saga Crossbell versi PC: Lloyd Bannings pulang ke kota-negara Crossbell dan bergabung dengan Special Support Section, unit polisi baru yang diremehkan.",
+  "synopsis": "Bersama Elie, Randy, dan Tio, Lloyd menangani kasus-kasus yang diabaikan kepolisian Crossbell — dari mafia sampai kultus — di kota yang terjepit dua kekuatan besar Zemuria.",
+  "note": "Publisher: NIS America • Developer: Nihon Falcom • Region: Worldwide • Bahasa asli: Inggris, Jepang • Format: Digital (GOG) • Game ID: 1342742250",
+  "chars": [
+   {
+    "name": "Lloyd Bannings",
+    "role": "Detektif, pemimpin SSS",
+    "desc": "Detektif muda Kepolisian Crossbell yang memimpin Special Support Section dan bertekad mengikuti jejak mendiang kakaknya, Guy.",
+    "img": "https://static.wikitide.net/falcomwiki/f/f4/Lloyd_Bannings_%28Zero%29.jpg",
+    "hue": 205
+   },
+   {
+    "name": "Elie MacDowell",
+    "role": "Anggota SSS, penembak",
+    "desc": "Cucu Wali Kota Crossbell yang bergabung dengan SSS setelah belajar di luar negeri, ahli menembak dengan orbal gun.",
+    "img": "https://static.wikitide.net/falcomwiki/thumb/8/82/Elie_MacDowell_%28Zero%29.webp/300px-Elie_MacDowell_%28Zero%29.webp.png",
+    "hue": 245
+   },
+   {
+    "name": "Tio Plato",
+    "role": "Anggota SSS, analis orbal",
+    "desc": "Gadis jenius dari Epstein Foundation yang dipinjamkan ke SSS, ahli teknologi orbal dengan kemampuan persepsi sensorik luar biasa.",
+    "img": "https://static.wikitide.net/falcomwiki/2/23/Tio_Plato_%28Zero%29.jpg",
+    "hue": 285
+   }
+  ],
+  "shots": [
+   "https://lh3.googleusercontent.com/d/1-yuHE_26lNEVVIkW7unYg9EqJhT74Zu4=w1280",
+   "https://lh3.googleusercontent.com/d/1VJkMvyE7VOFTglSgjd05r4KftmlZBuv-=w1280",
+   "https://lh3.googleusercontent.com/d/17-pWM5QbRBAyenvo4H5e4aSkQ9taYEeF=w1280"
+  ],
+  "premium": true,
+  "dl": "https://trakteer.id/hyuse_kyotaka/shop?sortBy=latest_update",
+  "install": [
+   "Ekstrak zip patch. Isinya folder scena_us berisi file skenario (dialog) Bahasa Indonesia.",
+   "Buka folder instalasi game Trails from Zero (PC/GOG) di komputermu.",
+   "Masuk ke folder data, lalu cadangkan folder scena_us yang asli sebelum menimpa.",
+   "Salin folder scena_us dari paket patch ke folder data game, timpa file yang sama. Hasil akhir: folder game\\data\\scena_us\\",
+   "Atur bahasa game ke English — file yang diganti adalah scena_us (skenario versi Inggris), teksnya tampil Bahasa Indonesia.",
+   "Jalankan game seperti biasa."
+  ]
+ },
+ {
+  "id": "trails-to-azure-pc",
+  "title": "The Legend of Heroes: Trails to Azure",
+  "platform": "PC",
+  "genre": "RPG",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "GOG 1.1.6",
+  "size": "ZIP / 5,4 MB",
+  "status": "PATCH READY",
+  "base": "Game Trails to Azure (PC/GOG v1.1.6) milik sendiri — GOG ID: 1469465227",
+  "gid": "GOG ID: 1469465227",
+  "hue": 225,
+  "short": "AZURE",
+  "cover": "https://cdn.akamai.steamstatic.com/steam/apps/1668520/library_600x900.jpg",
+  "desc": "Lanjutan langsung Trails from Zero versi PC: Crossbell menuju konferensi perdagangan dan badai politik yang menentukan nasib kota-negara itu.",
+  "synopsis": "SSS kembali bertugas saat Crossbell jadi pusat perhatian benua. Di balik konferensi dan proyek ambisius, kekuatan kuno dan ambisi kemerdekaan mengancam menelan kota dan semua yang Lloyd lindungi.",
+  "note": "Publisher: NIS America • Developer: Nihon Falcom • Region: Worldwide • Bahasa asli: Inggris, Jepang • Format: Digital (GOG) • Game ID: 1469465227",
+  "chars": [
+   {
+    "name": "Lloyd Bannings",
+    "role": "Detektif, pemimpin SSS",
+    "desc": "Kembali memimpin SSS menghadapi krisis kemerdekaan Crossbell dan konspirasi di balik kemunculan Pohon Azure.",
+    "img": "https://static.wikitide.net/falcomwiki/thumb/d/d5/Lloyd_Bannings_%28Ao%29.png/300px-Lloyd_Bannings_%28Ao%29.png",
+    "hue": 225
+   },
+   {
+    "name": "Noel Seeker",
+    "role": "Perwira CGF, anggota SSS",
+    "desc": "Sersan Crossbell Guardian Force yang bergabung dengan SSS, terampil mengemudi dan bertempur dengan senapan orbal.",
+    "img": "https://static.wikitide.net/falcomwiki/1/1d/Noel_Seeker_%28Ao%29.png",
+    "hue": 265
+   },
+   {
+    "name": "Wazy Hemisphere",
+    "role": "Anggota SSS, pemilik bar",
+    "desc": "Pemilik bar flamboyan di distrik pusat kota yang bergabung dengan SSS sambil menyembunyikan identitas aslinya sebagai Dominion Gralsritter.",
+    "img": "https://static.wikitide.net/falcomwiki/thumb/7/7e/Wazy_Hemisphere_%28Ao%29.png/300px-Wazy_Hemisphere_%28Ao%29.png",
+    "hue": 305
+   }
+  ],
+  "shots": [
+   "https://lh3.googleusercontent.com/d/1siVjRb1ilqdqXnHzoFvy4L_KfubW_KIG=w1280",
+   "https://lh3.googleusercontent.com/d/1_wm7IsQ-lzwQ9ljMjWMZhPcw8WqqiD47=w1280"
+  ],
+  "dl": "https://ouo.io/PDZF8x",
+  "install": [
+   "Ekstrak zip patch. Isinya folder scena_us berisi file skenario (dialog) Bahasa Indonesia.",
+   "Buka folder instalasi game Trails to Azure (PC/GOG) di komputermu.",
+   "Masuk ke folder data, lalu cadangkan folder scena_us yang asli sebelum menimpa.",
+   "Salin folder scena_us dari paket patch ke folder data game, timpa file yang sama. Hasil akhir: folder game\\data\\scena_us\\",
+   "Atur bahasa game ke English — file yang diganti adalah scena_us (skenario versi Inggris), teksnya tampil Bahasa Indonesia.",
+   "Jalankan game seperti biasa."
+  ]
+ },
+ {
+  "id": "sora-fc-evolution",
+  "title": "Sora no Kiseki FC Evolution",
+  "platform": "PS VITA",
+  "genre": "RPG",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "Patch IDN",
+  "size": "—",
+  "status": "PATCH READY",
+  "base": "Game Sora no Kiseki FC Evolution (PS Vita) Jepang milik sendiri — Game ID: PCSG-00488",
+  "gid": "PCSG-00488",
+  "hue": 35,
+  "short": "FC EVO",
+  "cover": "https://solarisjapan.com/cdn/shop/products/61CPTho869L_480x480.jpeg?v=1571442438",
+  "desc": "Remake PS Vita dari Trails in the Sky FC: ilustrasi diperbarui, dialog bersuara penuh, dan aransemen musik baru — versi Evolution dari pembuka saga Trails.",
+  "synopsis": "Estelle dan Joshua berkeliling Kerajaan Liberl sebagai bracer pemula. Hilangnya sang ayah dalam kecelakaan airship menyeret mereka pada konspirasi militer dan artefak kuno Sept-Terrion.",
+  "note": "Publisher: Kadokawa Games • Developer: Paon Corporation • Region: Japan • Bahasa asli: Jepang • Format: .VPK • Game ID: PCSG-00488",
+  "chars": [
+   {
+    "name": "Estelle Bright",
+    "role": "Protagonis, bracer junior",
+    "desc": "Gadis ceria dari Rolent yang berkeliling Kerajaan Liberl untuk menjadi bracer senior sambil mencari ayahnya yang hilang.",
+    "img": "https://static.wikitide.net/falcomwiki/thumb/0/0a/Estelle_Bright_%28FC%29.jpg/300px-Estelle_Bright_%28FC%29.jpg",
+    "hue": 35
+   },
+   {
+    "name": "Joshua Bright",
+    "role": "Bracer junior, adik angkat",
+    "desc": "Pemuda tenang berambut hitam yang diangkat keluarga Bright, bertarung dengan pedang kembar dan menyimpan masa lalu kelam.",
+    "img": "https://static.wikitide.net/falcomwiki/thumb/5/50/Joshua_Bright_%28FC%29.jpg/300px-Joshua_Bright_%28FC%29.jpg",
+    "hue": 75
+   },
+   {
+    "name": "Scherazard Harvey",
+    "role": "Bracer senior, mentor",
+    "desc": "Bracer senior berjuluk Silver Streak yang mengawasi dan membimbing Estelle dan Joshua, bertarung menggunakan cambuk.",
+    "img": "https://static.wikitide.net/falcomwiki/thumb/3/3b/Scherazard_Harvey_%28FC%29.jpg/300px-Scherazard_Harvey_%28FC%29.jpg",
+    "hue": 115
+   }
+  ],
+  "shots": [
+   "https://lh3.googleusercontent.com/d/1FKaDQfM_XHFENMqdybSY0faNMKNrdQtp=w1280",
+   "https://lh3.googleusercontent.com/d/1hqlf3Netxyc7TRipBsdiCS7wqC_3G1nD=w1280",
+   "https://lh3.googleusercontent.com/d/16jM4dRMIXDSSy4gvKA6f0GPSOoffbnms=w1280",
+   "https://lh3.googleusercontent.com/d/1FMEZmk5DS6A0v29ruGwzMrpI9zjnBhkm=w1280"
+  ],
+  "dl": "https://ouo.io/q8SLBE",
+  "install": [
+   "WAJIB BERURUTAN: patch English dulu, baru patch Indonesia. Keduanya sudah termasuk di dalam zip.",
+   "Di PC, ambil file data.psarc dari game Sora no Kiseki FC Evolution (PCSG00488) milikmu.",
+   "Pakai Delta Patcher: terapkan xdelta English ke data.psarc, simpan hasilnya.",
+   "Terapkan xdelta Indonesia ke hasil patch English tadi, simpan sebagai data.psarc final.",
+   "Di PS Vita: salin data.psarc final ke ux0:rePatch/PCSG00488/ (plugin rePatch), atau timpa di ux0:app/PCSG00488/ setelah mencadangkan file asli.",
+   "Jalankan game dari LiveArea."
+  ]
+ },
+ {
+  "id": "sora-sc-evolution",
+  "title": "Sora no Kiseki SC Evolution",
+  "platform": "PS VITA",
+  "genre": "RPG",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "Patch IDN",
+  "size": "—",
+  "status": "PATCH READY",
+  "base": "Game Sora no Kiseki SC Evolution (PS Vita) Jepang milik sendiri — Game ID: PCSG-00489",
+  "gid": "PCSG-00489",
+  "hue": 45,
+  "short": "SC EVO",
+  "cover": "https://images-fe.ssl-images-amazon.com/images/I/61PWSnG2DcL._AC_UL750_SR750,750_.jpg",
+  "desc": "Remake PS Vita dari Trails in the Sky SC: lanjutan kisah Estelle mencari Joshua, dengan suara penuh dan ilustrasi baru khas versi Evolution.",
+  "synopsis": "Joshua menghilang setelah ingatannya sebagai Enforcer Ouroboros kembali. Estelle berlatih menjadi bracer senior dan menyusuri Liberl untuk membawanya pulang, sementara Ouroboros menjalankan rencananya di balik layar.",
+  "note": "Publisher: Kadokawa Games • Developer: Paon Corporation • Region: Japan • Bahasa asli: Jepang • Format: .VPK • Game ID: PCSG-00489",
+  "chars": [
+   {
+    "name": "Estelle Bright",
+    "role": "Protagonis, bracer senior",
+    "desc": "Kini bracer senior, Estelle menyusuri Liberl mencari Joshua yang menghilang sambil menggagalkan rencana Ouroboros.",
+    "img": "https://static.wikitide.net/falcomwiki/thumb/5/53/Estelle_Bright_%28SC%29.jpg/300px-Estelle_Bright_%28SC%29.jpg",
+    "hue": 45
+   },
+   {
+    "name": "Joshua Bright",
+    "role": "Mantan Enforcer Ouroboros",
+    "desc": "Setelah masa lalunya sebagai Enforcer No. XIII Black Fang terungkap, Joshua menghilang dari sisi Estelle pada malam festival ulang tahun Ratu.",
+    "img": "https://static.wikitide.net/falcomwiki/thumb/3/35/Joshua_%28SC%29.jpg/300px-Joshua_%28SC%29.jpg",
+    "hue": 85
+   },
+   {
+    "name": "Agate Crosner",
+    "role": "Bracer senior Heavy Blade",
+    "desc": "Bracer senior berwatak keras yang bertarung dengan pedang besar dan menjadi rekan seperjalanan Estelle dalam misinya.",
+    "img": "https://static.wikitide.net/falcomwiki/thumb/6/6c/Agate_Crosner_%28SC%29.webp/300px-Agate_Crosner_%28SC%29.webp.png",
+    "hue": 125
+   }
+  ],
+  "dl": "https://ouo.io/4mRajN",
+  "install": [
+   "WAJIB BERURUTAN: patch English dulu, baru patch Indonesia. Keduanya sudah termasuk di dalam zip.",
+   "Di PC, ambil file data.psarc dari game Sora no Kiseki SC Evolution (PCSG00489) milikmu.",
+   "Pakai Delta Patcher: terapkan xdelta English ke data.psarc, simpan hasilnya.",
+   "Terapkan xdelta Indonesia ke hasil patch English tadi, simpan sebagai data.psarc final.",
+   "Di PS Vita: salin data.psarc final ke ux0:rePatch/PCSG00489/ (plugin rePatch), atau timpa di ux0:app/PCSG00489/ setelah mencadangkan file asli.",
+   "Jalankan game dari LiveArea."
+  ]
+ },
+ {
+  "id": "high-school-hook-ups",
+  "title": "High School Hook Ups",
+  "platform": "JAVA",
+  "genre": "SIMULATION",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "Patch IDN",
+  "size": "—",
+  "status": "PATCH READY",
+  "base": "Game High School Hook Ups (Java ME) milik sendiri — Format: .JAR",
+  "gid": "Gameloft.JAR",
+  "hue": 330,
+  "short": "HSHU",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7rik.jpg",
+  "desc": "Simulasi kehidupan SMA dari Gameloft: atur jadwal, bangun reputasi, dan dekati gebetan di sekolah.",
+  "synopsis": "Jalani tahun ajaran sebagai siswa baru: pilih gaya, ikut kegiatan, jaga nilai dan popularitas, lalu menangkan hati teman sekolah yang kamu incar sebelum malam prom.",
+  "note": "Publisher: Gameloft • Developer: Gameloft • Region: Worldwide • Format: .JAR (Java ME) • Game ID: — (game Java tidak memiliki Game ID standar)",
+  "chars": [
+   {
+    "name": "Lena / Ben",
+    "role": "Protagonis, siswa pindahan baru",
+    "desc": "Pemain memilih bermain sebagai Lena (perempuan) atau Ben (laki-laki), murid pindahan dari Kanada di Greenfield High School yang membangun reputasi, berteman, dan mencari pasangan hingga malam prom.",
+    "img": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7rik.jpg",
+    "hue": 330
+   },
+   {
+    "name": "Kaitlin",
+    "role": "Siswi populer, bintang pesta",
+    "desc": "Salah satu siswi utama yang harus ditemui pemain; halaman-halaman diarinya menjadi objek quest yang bisa dikumpulkan di sepanjang permainan.",
+    "img": "https://images.igdb.com/igdb/image/upload/t_original/sczduq.jpg",
+    "hue": 10
+   },
+   {
+    "name": "Sheena Freedman",
+    "role": "Siswi goth, pemberi tur sekolah",
+    "desc": "Siswi bergaya goth/punk yang memberi tur sekolah kepada karakter pemain di awal permainan; menyukai piercing dan eyeliner serta membenci senyuman.",
+    "hue": 50
+   }
+  ],
+  "shots": [
+   "https://lh3.googleusercontent.com/d/1sXVu82Oq_nnkWiwXOw-uRBLt44r7MA5K=w1280",
+   "https://lh3.googleusercontent.com/d/1MtBYHLCxhbgjb11I4kSP41_CKOpMYNUk=w1280"
+  ],
+  "dl": "https://ouo.io/jVY0N0",
+  "install": [
+   "File .jar ini sudah game Java yang diterjemahkan penuh — tidak perlu patch terpisah.",
+   "Di Android install J2ME Loader dari Play Store. Di PC pakai KEmulator.",
+   "Buka file HighSchoolHookUps-ID.jar dari emulator.",
+   "Game langsung berjalan dalam Bahasa Indonesia."
+  ]
+ },
+ {
+  "id": "miami-nights",
+  "title": "Miami Nights: Singles in the City",
+  "platform": "JAVA",
+  "genre": "SIMULATION",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "Patch IDN",
+  "size": "—",
+  "status": "PATCH READY",
+  "base": "Game Miami Nights (Java ME) milik sendiri — Format: .JAR",
+  "gid": "Gameloft.JAR",
+  "hue": 190,
+  "short": "MIAMI",
+  "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7q92.jpg",
+  "desc": "Simulasi hidup ala Gameloft di Miami: kejar karier, popularitas, dan cinta di kota pantai yang glamor.",
+  "synopsis": "Mulai dari nol di kota Miami: cari kerja, dandani karaktermu, masuki lingkaran sosialita, dan raih status selebriti — sambil menemukan pasangan ideal di tengah gemerlap kota.",
+  "note": "Publisher: Gameloft • Developer: Gameloft • Region: Worldwide • Format: .JAR (Java ME) • Game ID: — (game Java tidak memiliki Game ID standar)",
+  "chars": [
+   {
+    "name": "Avatar Pemain",
+    "role": "Protagonis buatan pemain",
+    "desc": "Karakter utama dibuat sendiri oleh pemain (jenis kelamin, nama, wajah, rambut, pakaian) lalu menjalani hidup di Miami dengan target menjadi model, penyanyi, atau aktor terkenal.",
+    "img": "https://images.igdb.com/igdb/image/upload/t_cover_big/co7q92.jpg",
+    "hue": 190
+   },
+   {
+    "name": "Bree",
+    "role": "Teman serumah, pemandu awal",
+    "desc": "Teman serumah karakter pemain yang memberi tips cara berbicara dengan orang, berteman, dan berkencan, serta membantu pemain mendapatkan pekerjaan pertama di bar lokal.",
+    "hue": 230
+   },
+   {
+    "name": "Terry Carter",
+    "role": "Pemilik klub malam",
+    "desc": "Pemilik klub malam berpengaruh di Miami yang bisa membawa pemain ke acara-acara eksklusif kalangan atas kota.",
+    "hue": 270
+   }
+  ],
+  "shots": [
+   "https://lh3.googleusercontent.com/d/1QaW3-n3AzC1MXeDvVNUoq0jWg2tlhXrH=w1280"
+  ],
+  "dl": "https://ouo.io/oGvA3i",
+  "install": [
+   "File .jar ini sudah game Java yang diterjemahkan penuh — tidak perlu patch terpisah.",
+   "Di Android install J2ME Loader dari Play Store. Di PC pakai KEmulator.",
+   "Buka file MiamiNights-ID.jar dari emulator.",
+   "Game langsung berjalan dalam Bahasa Indonesia."
+  ]
+ },
+ {
+  "id": "paris-nights",
+  "title": "Paris Nights",
+  "platform": "JAVA",
+  "genre": "SIMULATION",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "Patch IDN",
+  "size": "—",
+  "status": "PATCH READY",
+  "base": "Game Paris Nights (Java ME) milik sendiri — Format: .JAR",
+  "gid": "Gameloft.JAR",
+  "hue": 300,
+  "short": "PARIS",
+  "cover": "https://static.gamealfa.net/imgproxy/insecure/rs:fit:320:0/czM6Ly9nYW1lYWxmYS9jb3ZlcnMvNWZmMGQ2NmItNjM2NS00MGZmLWJiNzMtODdiMDc4MzE0YzI1LmpwZw.webp",
+  "desc": "Simulasi hidup Gameloft di Paris: karier, mode, dan romansa di kota cahaya.",
+  "synopsis": "Merantau ke Paris dengan mimpi besar: bangun karier di dunia mode dan hiburan, jelajahi landmark kota, dan temukan cinta di antara gemerlapnya.",
+  "note": "Publisher: Gameloft • Developer: Gameloft • Region: Worldwide • Format: .JAR (Java ME) • Game ID: — (game Java tidak memiliki Game ID standar)",
+  "chars": [
+   {
+    "name": "Avatar Pemain",
+    "role": "Protagonis buatan pemain",
+    "desc": "Karakter utama dibuat sendiri oleh pemain (laki-laki atau perempuan), tiba di Paris tanpa nama besar dan tanpa tempat tinggal, lalu membangun karisma, karier, dan kehidupan cintanya dari nol.",
+    "img": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9ruy.jpg",
+    "hue": 300
+   },
+   {
+    "name": "Rose",
+    "role": "NPC kalangan atas Paris",
+    "desc": "NPC yang menyukai percakapan soal urusan kalangan atas (high society), sehingga pemain bisa mendekatinya lewat topik tersebut.",
+    "hue": 340
+   },
+   {
+    "name": "Brigitte",
+    "role": "NPC kenalan di Champs-Élysées",
+    "desc": "Karakter perempuan yang muncul dalam dialog gameplay di area Champs-Élysées dan memuji nama serta mata karakter pemain.",
+    "hue": 20
+   }
+  ],
+  "shots": [
+   "https://lh3.googleusercontent.com/d/1q_40_n3cgO9J5jQbphqiTybEuawbNvwn=w1280",
+   "https://lh3.googleusercontent.com/d/1NI_msXqW-88jXoXKXqzKH0sTGE7dOxA8=w1280"
+  ],
+  "dl": "https://ouo.io/JTVJRz2",
+  "install": [
+   "File .jar ini sudah game Java yang diterjemahkan penuh — tidak perlu patch terpisah.",
+   "Di Android install J2ME Loader dari Play Store. Di PC pakai KEmulator.",
+   "Buka file ParisNights-ID-v2.jar dari emulator.",
+   "Game langsung berjalan dalam Bahasa Indonesia."
+  ]
+ },
+ {
+  "id": "sims-3-world-adventures",
+  "title": "The Sims 3: World Adventures",
+  "platform": "JAVA",
+  "genre": "SIMULATION",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "Patch IDN",
+  "size": "—",
+  "status": "PATCH READY",
+  "base": "Game The Sims 3: World Adventures (Java ME) milik sendiri — Format: .JAR",
+  "gid": "EA Mobile.JAR",
+  "hue": 90,
+  "short": "SIMS WA",
+  "desc": "Versi Java dari ekspansi World Adventures: bawa Sim-mu berpetualang ke Mesir, Tiongkok, dan Prancis.",
+  "synopsis": "Jelajahi piramida dan makam kuno di Mesir, belajar bela diri di Tiongkok, dan nikmati budaya Prancis — kumpulkan harta karun dan selesaikan misi di tiga destinasi dunia.",
+  "note": "Publisher: EA Mobile • Developer: IronMonkey Studios • Region: Worldwide • Format: .JAR (Java ME) • Game ID: — (game Java tidak memiliki Game ID standar)"
+ },
+ {
+  "id": "legend-of-the-fist",
+  "title": "Legend of the Fist",
+  "platform": "JAVA",
+  "genre": "ACTION",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "Patch IDN",
+  "size": "JAR / 1,0 MB",
+  "status": "PATCH READY",
+  "base": "File JAR Java ME (J2ME) — game terjemahan utuh, tidak perlu base game terpisah",
+  "gid": "JAR (Java ME)",
+  "hue": 15,
+  "short": "Game aksi bela diri Java ME legendaris tentang Chen Zhen, murid sekolah Jing Wu di Shanghai, kini berbahasa Indonesia.",
+  "desc": "Legend of the Fist (judul asli: Jing Wu Feng Yun) adalah game aksi bela diri Java ME yang mengikuti kisah Chen Zhen, pendekar sekolah Jing Wu. Bertarunglah melawan para petarung dojo lawan di Shanghai era pendudukan, dengan seluruh menu dan teks cerita berbahasa Indonesia.",
+  "synopsis": "Shanghai diliputi ketegangan pendudukan asing. Chen Zhen, murid terbaik sekolah bela diri Jing Wu, bangkit membela kehormatan gurunya, Huo Yuanjia, dan perguruannya — satu pertarungan demi satu pertarungan.",
+  "dl": "https://ouo.io/rrrppG4",
+  "install": [
+   "File .jar ini sudah game Java yang diterjemahkan penuh — tidak perlu patch terpisah.",
+   "Di Android install J2ME Loader dari Play Store. Di PC pakai KEmulator.",
+   "Buka file LegendOfTheFist-ID.jar dari emulator.",
+   "Game langsung berjalan dalam Bahasa Indonesia."
+  ],
+  "shots": [
+   "https://lh3.googleusercontent.com/d/1jbjjcON-mnqX8mvb__mlzMnDySDOfqEO=w1280",
+   "https://lh3.googleusercontent.com/d/1lkR9ErcwX-5bHStUiKW-t0DjpsCqW_1p=w1280",
+   "https://lh3.googleusercontent.com/d/1kaFiVgOhisWXOUOLijBooLabpSaA22F9=w1280"
+  ],
+  "cover": "https://lh3.googleusercontent.com/d/1jbjjcON-mnqX8mvb__mlzMnDySDOfqEO=w1280",
+  "chars": [
+   {
+    "name": "Chen Zhen",
+    "role": "Karakter Utama",
+    "hue": 15,
+    "desc": "Murid terbaik sekolah Jing Wu dan pendekar legendaris Shanghai. Membela kehormatan gurunya dan perguruan dari tekanan dojo asing."
+   },
+   {
+    "name": "Huo Yuanjia",
+    "role": "Pendiri Jing Wu",
+    "hue": 35,
+    "desc": "Pendiri sekolah bela diri Jing Wu dan guru Chen Zhen. Kematiannya yang janggal menjadi awal seluruh perjuangan murid-muridnya."
+   }
+  ],
+  "note": "Game Java ME (J2ME) • Judul asli: Jing Wu Feng Yun • Aksi bela diri • File JAR terjemahan utuh"
+ },
+{
+  "id": "tales-of-destiny-dc",
+  "title": "Tales of Destiny: Director's Cut",
+  "platform": "PS2",
+  "genre": "RPG",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "v2",
+  "size": "XDELTA / 63,9 MB",
+  "status": "PATCH READY",
+  "base": "ISO Tales of Destiny DC (PS2) yang sudah dipatch English v1.6 milik sendiri — Game ID: SLPS-25842",
+  "gid": "SLPS-25842",
+  "hue": 45,
+  "short": "TOD",
+  "cover": "https://lh3.googleusercontent.com/d/1jzR5VwAWvN1UGEk1k3Ptf1-FcYtQIgW9=w600",
+  "desc": "Remake PS2 dari Tales pertama: Stahn, pemuda desa yang menyusup ke kapal terbang Draconis, menemukan Dymlos — pedang bernyawa peninggalan perang kuno — dan terseret perebutan Eye of Atamoni.",
+  "synopsis": "Bersama Rutee, Leon, dan para pengguna Swordian lain, Stahn berhadapan dengan ambisi Seinegald dan Oberon atas lensa raksasa yang bisa mengubah nasib dunia. Director's Cut menambahkan Leon Side, rute cerita dari sudut pandang Leon Magnus.",
+  "note": "Publisher: Bandai Namco • Developer: Namco Tales Studio • Region: Jepang (base English v1.6 fan translation) • Bahasa asli: Jepang • Format: DVD ISO • Game ID: SLPS-25842",
+  "chars": [
+   {
+    "name": "Stahn Aileron",
+    "role": "Protagonis utama, pendekar pengguna Swordian api Dymlos",
+    "desc": "Pemuda desa 19 tahun yang menyusup ke kapal terbang Draconis demi ketenaran sebagai petualang. Di sana ia menemukan Dymlos, pedang bernyawa peninggalan perang kuno, dan terseret misi yang menentukan nasib dunia.",
+    "img": "https://lh3.googleusercontent.com/d/13zfWTlikQoPKWi4SBc0TJ3CV_ZXiyzy1=w400",
+    "hue": 45
+   },
+   {
+    "name": "Rutee Katrea",
+    "role": "Heroine, pemburu Lens pengguna Swordian air Atwight",
+    "desc": "Gadis 18 tahun yang berkeliling dunia memburu Lens untuk dijual bersama partnernya, Mary Argent. Uang hasil buruannya sebenarnya ia kumpulkan demi menyelamatkan panti asuhan tempat ia dibesarkan.",
+    "img": "https://lh3.googleusercontent.com/d/1q2yJApSDXuzvEbg-2f3hywJEyj2dvIpj=w400",
+    "hue": 200
+   },
+   {
+    "name": "Leon Magnus",
+    "role": "Kapten ksatria Seinegald, pengguna Swordian bumi Chaltier",
+    "desc": "Pendekar jenius 16 tahun — kapten termuda dalam sejarah Kerajaan Seinegald — yang dingin dan tertutup. Di Director's Cut ia mendapat rute cerita tersendiri (Leon Side) dari sudut pandangnya.",
+    "img": "https://lh3.googleusercontent.com/d/15fNdyp6Xn8VDwUC2MVJxx26Wr6FVAiI_=w400",
+    "hue": 260
+   }
+  ],
+  "shots": [
+   "https://lh3.googleusercontent.com/d/11ncGU2jxXixFv3E87P9c5QZEgu9sHt8s=w1280",
+   "https://lh3.googleusercontent.com/d/1yI81MdYnv25-dhp4wJF2DOU6jJdNXD0c=w1280"
+  ],
+  "dl": "https://ouo.io/VsRrclg",
+  "install": [
+   "Siapkan ISO Tales of Destiny DC yang SUDAH dipatch English v1.6 milikmu sendiri (bukan ISO Jepang mentah).",
+   "Di Android install UniPatcher dari Play Store. Di PC pakai Delta Patcher.",
+   "Pilih ISO English v1.6 sebagai file original.",
+   "Pilih file TalesOfDestinyDC_ID_v2.xdelta sebagai patch, lalu klik Apply patch.",
+   "Hasilnya ISO berbahasa Indonesia — mainkan di PS2, PCSX2, atau AetherSX2/NetherSX2."
+  ]
+},
+{
+  "id": "radiant-historia",
+  "title": "Radiant Historia",
+  "platform": "NDS",
+  "genre": "RPG",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "v3",
+  "size": "XDELTA / 0,6 MB",
+  "status": "PATCH READY",
+  "base": "ROM Radiant Historia (USA) milik sendiri — Game ID: NTR-BRJE-USA",
+  "gid": "NTR-BRJE-USA",
+  "hue": 160,
+  "short": "RH",
+  "cover": "https://lh3.googleusercontent.com/d/1dmVGzdIGSYtKsbIMO6OlpLytq8ZbGUA7=w600",
+  "desc": "RPG perjalanan waktu dari Atlus: agen Stocke memakai buku White Chronicle untuk bolak-balik di antara dua garis waktu demi menghentikan penggurunan yang menelan benua Vainqueur.",
+  "synopsis": "Di tengah perang Alistel dan Granorg, Stocke menemukan bahwa setiap keputusan membuka dua masa depan yang sama-sama menuju kehancuran. Dengan melompat antar garis waktu dan mengubah kejadian satu per satu, ia mencari satu-satunya jalan keluar bagi dunia.",
+  "note": "Publisher: Atlus • Developer: Atlus • Region: USA • Bahasa asli: Inggris • Format: ROM NDS • Game ID: NTR-BRJE-USA",
+  "chars": [
+   {
+    "name": "Stocke",
+    "role": "Protagonis utama, agen elit Intelijen Khusus Alistel",
+    "desc": "Agen 19 tahun yang pendiam dan serius, tetapi sangat setia pada rekan-rekannya. Ia menerima buku misterius White Chronicle yang memungkinkannya menjelajahi dua garis waktu berbeda untuk menghentikan penggurunan Vainqueur.",
+    "img": "https://lh3.googleusercontent.com/d/1YmpCZ6ZoaUuXA6e3y36l1_l-EPD01B5v=w400",
+    "hue": 160
+   },
+   {
+    "name": "Raynie",
+    "role": "Tentara bayaran, bawahan Stocke ahli tombak dan sihir serang",
+    "desc": "Mantan tentara bayaran asal negeri gurun Cygnus yang optimis dan ceplas-ceplos. Setelah pasukan bayarannya musnah, ia dan Marco direkrut menjadi rekan pertama Stocke dalam misi berbahaya.",
+    "img": "https://lh3.googleusercontent.com/d/1etXDr-p7GqRySnvFHoJ-dwET6P7HV3st=w400",
+    "hue": 20
+   },
+   {
+    "name": "Marco",
+    "role": "Tentara bayaran, pendukung taktis dan penyembuh tim",
+    "desc": "Sahabat karib Raynie yang tenang dan selalu berpikir matang sebelum bertindak — kebalikan dari Raynie yang impulsif. Ia bertarung dengan pedang, tetapi peran terbesarnya adalah menyembuhkan dan memperkuat rekan satu tim.",
+    "img": "https://lh3.googleusercontent.com/d/1c890f0RD-e1IkCOx0aAnlrEg4A8hass7=w400",
+    "hue": 210
+   }
+  ],
+  "shots": [
+   "https://lh3.googleusercontent.com/d/1JhUSeOLb5uZ7d3aMDwWLsi1FQ9NKfXAN=w1280"
+  ],
+  "dl": "https://ouo.io/l1zqYq",
+  "install": [
+   "Siapkan ROM Radiant Historia (USA) milikmu sendiri (.nds).",
+   "Di Android install UniPatcher dari Play Store. Di PC pakai Delta Patcher.",
+   "Pilih ROM .nds sebagai file original.",
+   "Pilih file RadiantHistoria-ID-v3.xdelta sebagai patch, lalu klik Apply patch.",
+   "Hasilnya ROM berbahasa Indonesia — mainkan di emulator NDS (melonDS / DeSmuME / DraStic) atau flashcart."
+  ]
+},
+{
+  "id": "kenka-bancho-4",
+  "title": "Kenka Bancho 4: The One-Year War",
+  "platform": "PSP",
+  "genre": "ACTION",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "v3",
+  "size": "XDELTA / 94,4 MB",
+  "status": "PATCH READY",
+  "base": "ISO Kenka Bancho 4 (PSP) yang sudah dipatch English v1.0 milik sendiri — Game ID: ULJS-00268",
+  "gid": "ULJS-00268",
+  "hue": 0,
+  "short": "KB4",
+  "cover": "https://lh3.googleusercontent.com/d/1eJpn0ZaV1krXiu5_4LcjoAWd1iaMyekq=w600",
+  "desc": "Jadi anak baru di SMA Kōnan, sekolah elit para berandalan: bangun namamu, taklukkan para bancho rival, dan rebut takhta terkuat dalam satu tahun ajaran. Patch ini menerjemahkan dialog cerita ke Bahasa Indonesia.",
+  "synopsis": "Yuta Hayami masuk SMA Kōnan dengan satu tujuan: mengalahkan Eiichi Akutsu, bancho terkuat sekolah itu. Selama setahun ia harus berduel, merekrut kawan, dan membuktikan diri di antara 300 siswa sebelum bisa menantang sang nomor satu.",
+  "note": "Publisher: Spike • Developer: Bullets • Region: Jepang (base English v1.0 fan translation) • Bahasa asli: Jepang • Format: ISO PSP • Game ID: ULJS-00268",
+  "chars": [
+   {
+    "name": "Yuta Hayami",
+    "role": "Protagonis, siswa tahun pertama (kelas 1-A) SMA Konan",
+    "desc": "Siswa baru berdarah panas yang masuk SMA Konan, sekolah elit para berandalan, dengan satu tujuan: mengalahkan bancho terkuat Eiichi Akutsu. Untuk itu ia harus membangun nama dengan menaklukkan para rival di antara 300 siswa selama satu tahun ajaran.",
+    "hue": 0
+   },
+   {
+    "name": "Kenji Yamaguchi",
+    "role": "Rival utama sekaligus teman sekelas 1-A",
+    "desc": "Teman sekelas Yuta yang juga masuk Konan demi menantang Akutsu. Ia keras kepala tetapi setia kawan dan berhati hangat; setelah duel serius melawan Yuta, ia berbalik menjadi rekan seperjuangan.",
+    "hue": 210
+   },
+   {
+    "name": "Eiichi Akutsu",
+    "role": "Bancho terkuat SMA Konan, siswa tahun ketiga (kelas 3-E)",
+    "desc": "Bancho nomor satu Konan yang disegani di dunia berandalan dan jarang menampakkan diri — ia biasa berdiam di atap sekolah dan tidak sudi meladeni anak baru yang belum membuktikan diri. Meski berandalan, ia menjunjung tinggi keadilan dan tidak mentolerir cara-cara curang.",
+    "hue": 280
+   }
+  ],
+  "shots": [
+   "https://lh3.googleusercontent.com/d/1y7b281kUykpmG86vf7nxKU62Nn2kjS65=w1280"
+  ],
+  "dl": "https://ouo.io/WGzgTa",
+  "install": [
+   "Siapkan ISO Kenka Bancho 4 yang SUDAH dipatch English v1.0 milikmu sendiri (bukan ISO Jepang mentah).",
+   "Di Android install UniPatcher dari Play Store. Di PC pakai Delta Patcher.",
+   "Pilih ISO English v1.0 sebagai file original.",
+   "Pilih file KenkaBancho4_ID_v3.xdelta sebagai patch, lalu klik Apply patch.",
+   "Hasilnya ISO berbahasa Indonesia — mainkan di PSP / PS Vita atau emulator PPSSPP. Patch ini menerjemahkan dialog cerita; menu tetap mengikuti base English-nya."
+  ]
+},
+{
+  "id": "sos-trio-of-towns",
+  "title": "Story of Seasons: Trio of Towns",
+  "platform": "3DS",
+  "genre": "SIMULATION",
+  "lang": "IDN",
+  "progress": 100,
+  "qa": 100,
+  "version": "v1",
+  "size": "ZIP (LayeredFS) / 3,0 MB",
+  "status": "PATCH READY",
+  "base": "ROM decrypted Story of Seasons: Trio of Towns (3DS) USA milik sendiri — Title ID: 000400000019F500",
+  "gid": "000400000019F500",
+  "hue": 95,
+  "short": "TOT",
+  "cover": "https://lh3.googleusercontent.com/d/15vt1ssA_CJY6lnNiXmzOQbbmW8CJh2l3=w600",
+  "desc": "Kelola ladangmu dari nol dan jalin kehidupan di tiga kota bertetangga — Westown, Lulukoko, dan Tsuyukusa — masing-masing dengan budaya, warga, dan calon pasangannya sendiri.",
+  "synopsis": "Demi membuktikan tekadnya menjadi petani kepada sang ayah, kamu pindah ke lahan kosong di persimpangan tiga kota. Bertani, berdagang antar kota, ikut festival, dan bangun hubungan dengan penduduk ketiga kota sambil mengembangkan ladangmu jadi yang terbaik.",
+  "note": "Publisher: XSEED Games • Developer: Marvelous • Region: USA • Bahasa asli: Inggris • Format: LayeredFS romfs • Title ID: 000400000019F500",
+  "chars": [
+   {
+    "name": "Lisette",
+    "role": "Pemilik toko bunga di Westown, calon pasangan (bachelorette)",
+    "desc": "Gadis ceria pemilik toko bunga Thousand Bouquets di Westown yang mewarisi kecintaan pada tanaman dari orang tuanya. Ia agak naif karena tumbuh di keluarga berkecukupan, dan gemar merajut, kerajinan tangan, serta dongeng.",
+    "img": "https://lh3.googleusercontent.com/d/1qdX6HfZAjaMpge0v6RaZXhRrfajgDRQG=w400",
+    "hue": 330
+   },
+   {
+    "name": "Wayne",
+    "role": "Tukang pos Westown, calon pasangan (bachelor)",
+    "desc": "Pemuda santai bertopi koboi yang bekerja di kantor pos Westown dan mengantar surat ke ketiga kota. Ia ramah, suka menggoda orang, dan populer di kalangan gadis-gadis, tetapi bisa diandalkan seperti seorang kakak saat dibutuhkan.",
+    "img": "https://lh3.googleusercontent.com/d/1QQycgmf7BtS31o5v45M3FszlAv3C2fOr=w400",
+    "hue": 35
+   },
+   {
+    "name": "Kasumi",
+    "role": "Guru sekolah di Tsuyukusa, calon pasangan (bachelorette)",
+    "desc": "Guru baca-tulis di sekolah dekat Tsuyukusa yang pendiam dan sulit berbicara dengan pria seumuran. Di balik sifat tenangnya, ia gemar berkuda dan sangat mahir menggunakan naginata.",
+    "img": "https://lh3.googleusercontent.com/d/1-n9puK9zVTmKV2SzMY0hKI2RDJSkE6kZ=w400",
+    "hue": 265
+   }
+  ],
+  "shots": [
+   "https://lh3.googleusercontent.com/d/1sHdUpL0gDPvkaGlzZXb-QSZ8xu9ZO2dr=w1280",
+   "https://lh3.googleusercontent.com/d/1m1jDeSRBbt0nD9UHS0GCUnn6BoqWWh-k=w1280"
+  ],
+  "dl": "https://ouo.io/Bg6pKF",
+  "install": [
+   "Ekstrak zip patch. Isinya folder 000400000019F500 berisi romfs terjemahan.",
+   "Di 3DS (Luma3DS): salin folder 000400000019F500 ke kartu SD di /luma/titles/, lalu aktifkan \"Enable game patching\" di menu Luma (tahan SELECT saat boot).",
+   "Di emulator (Citra / Azahar): wajib pakai ROM decrypted — klik kanan game, Open Mods Location, lalu salin isi folder romfs dari paket ini ke folder mods tersebut.",
+   "Jalankan game Story of Seasons: Trio of Towns (USA) milikmu — teks tampil Bahasa Indonesia."
+  ]
+}
+];
+
+var keyword='';
+var listCtx = null; /* {type:'platform'|'genre'|'search', value} — arsip yang sedang dibuka */
+var returnView = 'home'; /* view asal sebelum masuk detail */
+var activeGame = GAMES[0]; /* Star Ocean: First Departure — patch selesai, jadi featured */
+var detailGame = null, detailCmd = 'download';
+
+function coverHTML(g, big){
+  var bg = g.cover
+    ? '<img src="'+g.cover+'" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>'
+    : '<div style="position:absolute;inset:0;background:linear-gradient(150deg,hsl('+g.hue+',65%,26%),hsl('+((g.hue+50)%360)+',70%,10%) 75%)"></div><div class="cov-hint">FOTO GAME</div>';
+  return bg
+    + '<span class="cov-plat">'+g.platform+'</span>'
+    + '<div style="position:relative"><div class="cov-sub">'+g.genre+' // '+g.lang+'</div></div>';
+}
+function gamesIn(type, value){
+  return GAMES.filter(function(g){ return type==='platform' ? g.platform===value : g.genre===value; });
+}
+function listGames(){
+  if(!listCtx) return [];
+  if(listCtx.type==='search'){
+    return GAMES.filter(function(g){ return (g.title+' '+g.platform+' '+g.genre).toLowerCase().indexOf(keyword)>-1; });
+  }
+  return gamesIn(listCtx.type, listCtx.value);
+}
+function showView(v){
+  currentView=v;
+  document.getElementById('home-view').style.display = v==='home' ? 'block' : 'none';
+  document.getElementById('list-view').style.display = v==='list' ? 'block' : 'none';
+  document.getElementById('detail-view').style.display = v==='detail' ? 'block' : 'none';
+  window.scrollTo(0,0);
+}
+var currentView='home', hkDepth=0, hkJumpHome=false;
+function hkPush(v){ try{ history.pushState({hk:v},''); hkDepth++; }catch(e){} }
+function restoreFromDetail(){
+  if(returnView==='list' && listCtx){ renderList(); showView('list'); }
+  else { listCtx=null; showView('home'); }
+}
+window.addEventListener('popstate', function(){
+  if(hkDepth>0) hkDepth--;
+  if(hkJumpHome){ hkJumpHome=false; hkDepth=0; listCtx=null; showView('home'); return; }
+  if(currentView==='detail'){ restoreFromDetail(); }
+  else if(currentView==='list'){ listCtx=null; showView('home'); }
+});
+var hkGreetTimer=null;
+function hkGreetPhrases(){
+  var now=new Date(), t=now.getHours()*60+now.getMinutes();
+  if(t>=240 && t<660) return ['Selamat pagi','Good morning','おはようございます'];
+  if(t>=660 && t<900) return ['Selamat siang','Good afternoon','こんにちは'];
+  if(t>=900 && t<1110) return ['Selamat sore','Good evening','こんばんは'];
+  return ['Selamat malam','Good night','おやすみなさい'];
+}
+function hkStartGreet(){
+  var el=document.getElementById('hk-greet');
+  if(!el) return;
+  if(hkGreetTimer){ clearTimeout(hkGreetTimer); hkGreetTimer=null; }
+  var phrases=hkGreetPhrases(), pi=0, ci=0, del=false;
+  function tick(){
+    if(!document.getElementById('hk-greet')){ hkGreetTimer=null; return; }
+    var word=phrases[pi];
+    if(!del){
+      ci++;
+      el.textContent=word.slice(0,ci);
+      if(ci>=word.length){ del=true; hkGreetTimer=setTimeout(tick,1700); return; }
+      hkGreetTimer=setTimeout(tick,75);
+    } else {
+      ci--;
+      el.textContent=word.slice(0,ci);
+      if(ci<=0){ del=false; pi=(pi+1)%phrases.length; hkGreetTimer=setTimeout(tick,350); return; }
+      hkGreetTimer=setTimeout(tick,38);
+    }
+  }
+  tick();
+}
+var HK_REP_NS='hyusekyotakaid-v1';
+var HK_REP_OPTS=[['ngebug','Ngebug'],['teks','Teks Panjang'],['stuck','Ng-stuck'],['aman','Aman']];
+var hkRepCounts={};
+function hkRepKey(gid,opt){ return gid+'-'+opt; }
+function hkRenderReportBtns(g){
+  var voted=null;
+  try{ voted=localStorage.getItem('hk_vote_'+g.id); }catch(e){}
+  var counts=hkRepCounts[g.id]||{};
+  var total=0, i, c;
+  for(i=0;i<HK_REP_OPTS.length;i++){ c=counts[HK_REP_OPTS[i][0]]; if(typeof c==='number') total+=c; }
+  var html=HK_REP_OPTS.map(function(o){
+    var n=counts[o[0]];
+    return '<button type="button" class="rep-btn'+(voted===o[0]?' voted':'')+'" data-gid="'+g.id+'" data-opt="'+o[0]+'"'+(voted?' disabled':'')+'>'+o[1]+'<span class="cnt">'+(typeof n==='number'?n:'…')+'</span></button>';
+  }).join('');
+  var tot=(voted?'Kamu memilih: '+HK_REP_OPTS.filter(function(o){return o[0]===voted;})[0][1]+' • ':'')+'Total laporan: '+total;
+  ['d-report','bs-report'].forEach(function(id){
+    var box=document.getElementById(id);
+    if(box){ box.innerHTML=html; }
+  });
+  ['d-report-total','bs-report-total'].forEach(function(id){
+    var tEl=document.getElementById(id);
+    if(tEl){ tEl.textContent=tot; }
+  });
+  ['d-report','bs-report'].forEach(function(id){
+    var box=document.getElementById(id);
+    if(box){
+      box.querySelectorAll('.rep-btn').forEach(function(b){
+        b.addEventListener('click', function(){ hkVote(g, b.getAttribute('data-opt')); });
+      });
+    }
+  });
+}
+function renderReport(g){
+  hkRenderReportBtns(g);
+  HK_REP_OPTS.forEach(function(o){
+    fetch('https://abacus.jasoncameron.dev/get/'+HK_REP_NS+'/'+hkRepKey(g.id,o[0]))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(!hkRepCounts[g.id]) hkRepCounts[g.id]={};
+        hkRepCounts[g.id][o[0]]=(j && typeof j.value==='number')?j.value:0;
+        hkRenderReportBtns(g);
+      })
+      .catch(function(){
+        if(!hkRepCounts[g.id]) hkRepCounts[g.id]={};
+        if(typeof hkRepCounts[g.id][o[0]]!=='number'){ hkRepCounts[g.id][o[0]]=0; hkRenderReportBtns(g); }
+      });
+  });
+}
+function hkVote(g,opt){
+  try{ if(localStorage.getItem('hk_vote_'+g.id)) return; localStorage.setItem('hk_vote_'+g.id,opt); }catch(e){}
+  if(!hkRepCounts[g.id]) hkRepCounts[g.id]={};
+  if(typeof hkRepCounts[g.id][opt]==='number') hkRepCounts[g.id][opt]++;
+  hkRenderReportBtns(g);
+  fetch('https://abacus.jasoncameron.dev/hit/'+HK_REP_NS+'/'+hkRepKey(g.id,opt))
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(j && typeof j.value==='number'){ hkRepCounts[g.id][opt]=j.value; hkRenderReportBtns(g); }
+    })
+    .catch(function(){});
+}
+var HK_VOCAB=[[["I", "Saya"], ["You", "Kamu"], ["We", "Kami / Kita"], ["They", "Mereka"], ["He", "Dia (laki-laki)"], ["She", "Dia (perempuan)"], ["It", "Itu"], ["My", "Milik saya"], ["Your", "Milikmu"], ["Name", "Nama"]], [["Eat", "Makan"], ["Drink", "Minum"], ["Sleep", "Tidur"], ["Wake", "Bangun"], ["Walk", "Berjalan"], ["Run", "Berlari"], ["Sit", "Duduk"], ["Stand", "Berdiri"], ["Read", "Membaca"], ["Write", "Menulis"]], [["Go", "Pergi"], ["Come", "Datang"], ["See", "Melihat"], ["Look", "Melihat / Memperhatikan"], ["Hear", "Mendengar"], ["Listen", "Mendengarkan"], ["Speak", "Berbicara"], ["Say", "Mengatakan"], ["Tell", "Memberi tahu"], ["Ask", "Bertanya"]], [["Good", "Baik"], ["Bad", "Buruk"], ["Happy", "Senang"], ["Sad", "Sedih"], ["Angry", "Marah"], ["Tired", "Lelah"], ["Hungry", "Lapar"], ["Thirsty", "Haus"], ["Beautiful", "Cantik / Indah"], ["Ugly", "Jelek"]], [["Big", "Besar"], ["Small", "Kecil"], ["Long", "Panjang"], ["Short", "Pendek"], ["Tall", "Tinggi"], ["Low", "Rendah"], ["Fast", "Cepat"], ["Slow", "Lambat"], ["Hot", "Panas"], ["Cold", "Dingin"]], [["House", "Rumah"], ["Room", "Kamar / Ruangan"], ["Door", "Pintu"], ["Window", "Jendela"], ["Table", "Meja"], ["Chair", "Kursi"], ["Bed", "Tempat tidur"], ["Kitchen", "Dapur"], ["Bathroom", "Kamar mandi"], ["Garden", "Taman"]], [["Mother", "Ibu"], ["Father", "Ayah"], ["Brother", "Saudara laki-laki"], ["Sister", "Saudara perempuan"], ["Family", "Keluarga"], ["Friend", "Teman"], ["Child", "Anak"], ["Baby", "Bayi"], ["Husband", "Suami"], ["Wife", "Istri"]], [["Water", "Air"], ["Rice", "Nasi / Beras"], ["Bread", "Roti"], ["Egg", "Telur"], ["Meat", "Daging"], ["Fish", "Ikan"], ["Chicken", "Ayam"], ["Milk", "Susu"], ["Fruit", "Buah"], ["Vegetable", "Sayuran"]], [["Apple", "Apel"], ["Banana", "Pisang"], ["Orange", "Jeruk"], ["Mango", "Mangga"], ["Sugar", "Gula"], ["Salt", "Garam"], ["Coffee", "Kopi"], ["Tea", "Teh"], ["Breakfast", "Sarapan"], ["Dinner", "Makan malam"]], [["Today", "Hari ini"], ["Tomorrow", "Besok"], ["Yesterday", "Kemarin"], ["Morning", "Pagi"], ["Afternoon", "Siang / Sore"], ["Evening", "Sore / Petang"], ["Night", "Malam"], ["Week", "Minggu"], ["Month", "Bulan"], ["Year", "Tahun"]], [["One", "Satu"], ["Two", "Dua"], ["Three", "Tiga"], ["Four", "Empat"], ["Five", "Lima"], ["Six", "Enam"], ["Seven", "Tujuh"], ["Eight", "Delapan"], ["Nine", "Sembilan"], ["Ten", "Sepuluh"]], [["Monday", "Senin"], ["Tuesday", "Selasa"], ["Wednesday", "Rabu"], ["Thursday", "Kamis"], ["Friday", "Jumat"], ["Saturday", "Sabtu"], ["Sunday", "Minggu"], ["Day", "Hari"], ["Hour", "Jam"], ["Minute", "Menit"]], [["Red", "Merah"], ["Blue", "Biru"], ["Green", "Hijau"], ["Yellow", "Kuning"], ["Black", "Hitam"], ["White", "Putih"], ["Brown", "Cokelat"], ["Pink", "Merah muda"], ["Purple", "Ungu"], ["Gray", "Abu-abu"]], [["Sun", "Matahari"], ["Moon", "Bulan"], ["Star", "Bintang"], ["Sky", "Langit"], ["Cloud", "Awan"], ["Rain", "Hujan"], ["Wind", "Angin"], ["Fire", "Api"], ["Earth", "Bumi / Tanah"], ["Sea", "Laut"]], [["Dog", "Anjing"], ["Cat", "Kucing"], ["Bird", "Burung"], ["Cow", "Sapi"], ["Horse", "Kuda"], ["Goat", "Kambing"], ["Sheep", "Domba"], ["Duck", "Bebek"], ["Rabbit", "Kelinci"], ["Monkey", "Monyet"]], [["Head", "Kepala"], ["Hair", "Rambut"], ["Face", "Wajah"], ["Eye", "Mata"], ["Ear", "Telinga"], ["Nose", "Hidung"], ["Mouth", "Mulut"], ["Hand", "Tangan"], ["Foot", "Kaki"], ["Heart", "Jantung / Hati"]], [["Open", "Membuka"], ["Close", "Menutup"], ["Start", "Memulai"], ["Finish", "Menyelesaikan"], ["Stop", "Berhenti"], ["Wait", "Menunggu"], ["Help", "Membantu"], ["Work", "Bekerja"], ["Play", "Bermain"], ["Study", "Belajar"]], [["Make", "Membuat"], ["Do", "Melakukan"], ["Give", "Memberi"], ["Take", "Mengambil"], ["Buy", "Membeli"], ["Sell", "Menjual"], ["Bring", "Membawa"], ["Send", "Mengirim"], ["Find", "Menemukan"], ["Lose", "Kehilangan / Kalah"]], [["Know", "Tahu"], ["Think", "Berpikir"], ["Understand", "Mengerti"], ["Remember", "Mengingat"], ["Forget", "Melupakan"], ["Believe", "Percaya"], ["Want", "Ingin"], ["Need", "Membutuhkan"], ["Like", "Suka"], ["Love", "Mencintai / Suka"]], [["This", "Ini"], ["That", "Itu"], ["Here", "Di sini"], ["There", "Di sana"], ["Where", "Di mana"], ["When", "Kapan"], ["Why", "Mengapa"], ["What", "Apa"], ["Who", "Siapa"], ["How", "Bagaimana"]], [["Yes", "Ya"], ["No", "Tidak"], ["Maybe", "Mungkin"], ["Please", "Tolong / Silakan"], ["Thanks", "Terima kasih"], ["Sorry", "Maaf"], ["Hello", "Halo"], ["Goodbye", "Selamat tinggal"], ["Welcome", "Selamat datang"], ["Excuse", "Permisi"]], [["Always", "Selalu"], ["Never", "Tidak pernah"], ["Sometimes", "Kadang-kadang"], ["Often", "Sering"], ["Usually", "Biasanya"], ["Rarely", "Jarang"], ["Again", "Lagi"], ["Already", "Sudah"], ["Still", "Masih"], ["Soon", "Segera"]], [["School", "Sekolah"], ["Teacher", "Guru"], ["Student", "Murid"], ["Book", "Buku"], ["Pen", "Pulpen"], ["Paper", "Kertas"], ["Pencil", "Pensil"], ["Lesson", "Pelajaran"], ["Question", "Pertanyaan"], ["Answer", "Jawaban"]], [["Car", "Mobil"], ["Motorcycle", "Sepeda motor"], ["Bicycle", "Sepeda"], ["Bus", "Bus"], ["Train", "Kereta"], ["Airplane", "Pesawat"], ["Road", "Jalan"], ["Street", "Jalan / Gang"], ["Station", "Stasiun"], ["Airport", "Bandara"]], [["Money", "Uang"], ["Price", "Harga"], ["Cheap", "Murah"], ["Expensive", "Mahal"], ["Shop", "Toko"], ["Market", "Pasar"], ["Buy", "Membeli"], ["Pay", "Membayar"], ["Change", "Kembalian / Perubahan"], ["Sell", "Menjual"]], [["Clean", "Bersih"], ["Dirty", "Kotor"], ["New", "Baru"], ["Old", "Lama / Tua"], ["Easy", "Mudah"], ["Difficult", "Sulit"], ["Strong", "Kuat"], ["Weak", "Lemah"], ["Full", "Penuh"], ["Empty", "Kosong"]], [["Must", "Harus"], ["Can", "Bisa"], ["Could", "Bisa / Dapat"], ["Should", "Sebaiknya"], ["Would", "Akan / Mau"], ["Will", "Akan"], ["May", "Boleh / Mungkin"], ["Have", "Memiliki"], ["Has", "Memiliki"], ["Had", "Telah memiliki"]], [["Because", "Karena"], ["But", "Tetapi"], ["And", "Dan"], ["Or", "Atau"], ["If", "Jika"], ["So", "Jadi / Sehingga"], ["Before", "Sebelum"], ["After", "Setelah"], ["With", "Dengan"], ["Without", "Tanpa"]], [["Beautiful", "Indah"], ["Interesting", "Menarik"], ["Important", "Penting"], ["Different", "Berbeda"], ["Same", "Sama"], ["Right", "Benar / Kanan"], ["Wrong", "Salah"], ["Safe", "Aman"], ["Dangerous", "Berbahaya"], ["Famous", "Terkenal"]], [["Learn", "Mempelajari"], ["Teach", "Mengajar"], ["Try", "Mencoba"], ["Choose", "Memilih"], ["Change", "Mengubah"], ["Improve", "Meningkatkan"], ["Create", "Menciptakan"], ["Explain", "Menjelaskan"], ["Translate", "Menerjemahkan"], ["Practice", "Berlatih"]]];
+var HK_LED_TIMER=null;
+function hkLedDay(){
+  var start=new Date(2026,11,3); /* Hari 1 = 3 Des 2026 */
+  var now=new Date(); var today=new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var diff=Math.floor((today-start)/86400000);
+  return ((diff%30)+30)%30;
+}
+function hkLedStart(){
+  var dayEl=document.getElementById('led-day');
+  var wordEl=document.getElementById('led-word');
+  if(!dayEl||!wordEl) return;
+  var d=hkLedDay();
+  var words=HK_VOCAB[d];
+  dayEl.textContent='DAY '+('0'+(d+1)).slice(-2)+' / 30';
+  var idx=0;
+  function show(){
+    var w=words[idx];
+    wordEl.classList.remove('swap'); void wordEl.offsetWidth; wordEl.classList.add('swap');
+    wordEl.innerHTML='<div class="led-en">'+w[0]+'</div><div class="led-id">= '+w[1]+'</div>';
+    document.getElementById('led-count').textContent='KATA '+(idx+1)+' / 10';
+    var segs='';
+    for(var i=0;i<10;i++){ segs+='<i class="'+(i<=idx?'on':'')+'"></i>'; }
+    document.getElementById('led-segs').innerHTML=segs;
+    idx=(idx+1)%words.length;
+  }
+  show();
+  if(HK_LED_TIMER) clearInterval(HK_LED_TIMER);
+  HK_LED_TIMER=setInterval(show, 2600);
+}
+function renderFeatured(){
+  var el=document.getElementById('featured');
+  el.innerHTML =
+    '<div class="feat-inner"><div class="cover"><img src="https://lh3.googleusercontent.com/d/1lAfGFLXAgDb5C32Sw5XQORXonyJ-cYCk=w400" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/></div>'
+    + '<div><div class="feat-title">WELCOME</div>'
+    + '<div class="feat-greet"><span id="hk-greet"></span><span class="hk-caret"></span></div>'
+    + '</div>'
+    + '<div class="led"><div class="led-head"><span>KOSAKATA HARI INI</span><span id="led-day">DAY 01 / 30</span><span class="led-dot"></span></div>'
+    + '<div class="led-word" id="led-word"></div>'
+    + '<div class="led-foot"><span id="led-count">KATA 1 / 10</span><span class="led-segs" id="led-segs"></span></div></div>'
+    + '</div>';
+  hkStartGreet();
+  hkLedStart();
+  el.style.cursor='default';
+  el.onclick=null;
+}
+var selCat = { platform:null, genre:null }; /* kategori terpilih di tiap browser arsip */
+function firstWithGames(type, values){
+  for(var i=0;i<values.length;i++){ if(gamesIn(type, values[i]).length) return values[i]; }
+  return values[0];
+}
+function railBtn(type, value){
+  var n = gamesIn(type, value).length;
+  var b=document.createElement('button'); b.type='button';
+  b.className='rail-btn'+(selCat[type]===value?' sel':'')+(n===0?' empty':'');
+  b.setAttribute('aria-label','Tampilkan game '+value);
+  b.setAttribute('aria-pressed', selCat[type]===value ? 'true' : 'false');
+  b.innerHTML='<span class="rb-inner"><span class="rb-name">'+value+'</span><span class="rb-count">'+(n===0?'kosong':n+' game')+'</span></span><span class="rb-arrow">▶</span>';
+  b.addEventListener('click',function(){ selCat[type]=value; renderRail(type); renderPanel(type); });
+  return b;
+}
+function renderRail(type){
+  var el=document.getElementById(type+'-rail'); el.innerHTML='';
+  (type==='platform'?PLATFORMS:GENRES).slice(1).forEach(function(v){ el.appendChild(railBtn(type, v)); });
+}
+function renderPanel(type){
+  var el=document.getElementById(type+'-panel'); el.innerHTML='';
+  var list=gamesIn(type, selCat[type]);
+  if(!list.length){
+    el.innerHTML='<div class="panel-empty"><b>'+selCat[type].toUpperCase()+' — BELUM ADA PATCH</b>Arsip ini masih kosong, terisi seiring patch baru rilis.</div>';
+    return;
+  }
+  list.forEach(function(g){ el.appendChild(gameCard(g)); });
+}
+function renderArchives(){
+  if(!selCat.platform) selCat.platform = firstWithGames('platform', PLATFORMS.slice(1));
+  if(!selCat.genre) selCat.genre = firstWithGames('genre', GENRES.slice(1));
+  renderRail('platform'); renderPanel('platform');
+  renderRail('genre'); renderPanel('genre');
+}
+function gameCard(g){
+  var b=document.createElement('button'); b.type='button'; b.className='card'+(g.premium?' premium':'');
+  b.innerHTML='<span class="cover">'+coverHTML(g)+'</span>'
+    + '<span class="card-body"><span class="card-title">'+g.title+'</span>'
+    + '<span class="card-meta">'+g.platform+' • '+g.genre+' • '+g.version+'</span>'
+    + (g.progress===null ? '<span class="bar-label">'+g.status+'</span>'
+       : '<span class="bar-track"><span class="bar-fill" style="display:block;width:'+g.progress+'%"></span></span><span class="bar-label">SYNC '+g.progress+'%</span>')
+    + '</span>';
+  b.addEventListener('click',function(){ openDetail(g.id); });
+  return b;
+}
+function renderList(){
+  var list=listGames(), el=document.getElementById('list-grid'); el.innerHTML='';
+  document.getElementById('list-title').textContent =
+    listCtx.type==='search' ? 'Hasil Pencarian' :
+    listCtx.type==='platform' ? 'Arsip '+listCtx.value : 'Genre '+listCtx.value;
+  document.getElementById('list-count').textContent = list.length+' game';
+  if(!list.length){
+    el.innerHTML='<div class="empty"><b>ARSIP KOSONG</b>'+(listCtx.type==='search'
+      ? 'Tidak ada game yang cocok dengan pencarianmu.'
+      : 'Belum ada patch untuk kategori ini — terisi seiring patch baru rilis.')+'</div>';
+    return;
+  }
+  list.forEach(function(g){ el.appendChild(gameCard(g)); });
+}
+function hkSoonKey(slug){ return 'soon-'+slug; }
+function hkRenderSoonBtn(btn, val){
+  var slug=btn.getAttribute('data-soon');
+  var voted=false;
+  try{ voted=!!localStorage.getItem('hk_soon_'+slug); }catch(e){}
+  btn.classList.toggle('voted', voted);
+  btn.disabled=voted;
+  btn.querySelector('.cnt').textContent=(typeof val==='number')?val:'…';
+  if(voted){ btn.firstChild.textContent='Ditunggu! '; }
+}
+function hkInitSoon(){
+  document.querySelectorAll('.soon-btn').forEach(function(btn){
+    if(btn.getAttribute('data-init')) return;
+    btn.setAttribute('data-init','1');
+    var slug=btn.getAttribute('data-soon');
+    btn.addEventListener('click', function(){
+      try{ if(localStorage.getItem('hk_soon_'+slug)) return; localStorage.setItem('hk_soon_'+slug,'1'); }catch(e){}
+      hkRenderSoonBtn(btn, null);
+      fetch('https://abacus.jasoncameron.dev/hit/'+HK_REP_NS+'/'+hkSoonKey(slug))
+        .then(function(r){ return r.json(); })
+        .then(function(j){ if(j && typeof j.value==='number') hkRenderSoonBtn(btn, j.value); })
+        .catch(function(){});
+    });
+    fetch('https://abacus.jasoncameron.dev/get/'+HK_REP_NS+'/'+hkSoonKey(slug))
+      .then(function(r){ return r.json(); })
+      .then(function(j){ hkRenderSoonBtn(btn, (j && typeof j.value==='number')?j.value:0); })
+      .catch(function(){ hkRenderSoonBtn(btn, 0); });
+  });
+}
+function renderAll(){ renderFeatured(); renderArchives(); hkInitSoon(); }
+
+/* ---------- DETAIL ---------- */
+var CMDS=[
+  {id:'download', main:'DOWNLOAD', sub:'Take Your Patch', key:'X'},
+  {id:'deskripsi', main:'DESKRIPSI', sub:'Tentang Game Ini', key:'L1'},
+  {id:'sinopsis', main:'SINOPSIS', sub:'Jalan Cerita', key:'R1'},
+  {id:'screenshot', main:'SCREENSHOT', sub:'Galeri Gameplay', key:'△'},
+  {id:'gameplay', main:'GAMEPLAY', sub:'Video YouTube', key:'○'},
+  {id:'carapasang', main:'CARA PASANG', sub:'Item / How-To', key:'□'}
+];
+function openDetail(id){
+  detailGame = GAMES.filter(function(g){return g.id===id;})[0] || GAMES[0];
+  detailCmd='download';
+  document.getElementById('detail-view').classList.toggle('premium', !!detailGame.premium);
+  var g=detailGame;
+  returnView = document.getElementById('list-view').style.display==='block' ? 'list' : 'home';
+  showView('detail');
+  hkPush('detail');
+  document.getElementById('d-turn').textContent = (g.rname||g.title.split(':')[0]).toUpperCase() + "'S TURN // " + g.status;
+  document.getElementById('d-weak').textContent = 'WEAK: ' + g.genre;
+  document.getElementById('d-cover').innerHTML = coverHTML(g);
+  document.getElementById('d-genre').textContent = g.platform+' // '+g.genre+' // '+(g.lang==='IDN'?'Bahasa Indonesia':'Bahasa Inggris');
+  document.getElementById('d-title').textContent = g.title;
+  document.getElementById('d-version').textContent = g.version;
+  var tb=document.getElementById('d-trans-bar'), tv=document.getElementById('d-trans-val');
+  if(g.progress===null){ tb.style.width='100%'; tb.style.background='#3A3A4C'; tv.textContent=g.status; }
+  else { tb.style.width=g.progress+'%'; tb.style.background=''; tv.textContent=g.progress+'% DONE'; }
+  var qb=document.getElementById('d-qa-bar'), qv=document.getElementById('d-qa-val');
+  if(g.qa===null){ qb.style.width='100%'; qb.style.background='#3A3A4C'; qv.textContent='—'; }
+  else { qb.style.width=g.qa+'%'; qb.style.background=''; qv.textContent=g.qa+'% QA'; }
+  var spec=[['Konsol / Platform',g.platform],['Genre',g.genre],['Bahasa Patch',g.lang==='IDN'?'Bahasa Indonesia':'Inggris (asli)'],['Versi Patch',g.version],['Status',g.status],['Format / Ukuran',g.size],['Base Game Dibutuhkan',g.base],['Penerjemah','Hyuse Kyotaka']];
+  document.getElementById('d-spec').innerHTML = spec.map(function(r){ return '<tr><td class="k">'+r[0]+'</td><td class="v">'+r[1]+'</td></tr>'; }).join('');
+  document.getElementById('d-info').innerHTML = '<li><b>Nama Game:</b> '+g.title+'</li><li><b>Platform:</b> '+g.platform+'</li><li><b>Game ID:</b> '+(g.gid||'-')+'</li><li><b>Base Game:</b> '+g.base+'</li>';
+  renderReport(g);
+  renderChars(g);
+  renderCmds(); renderCmdPanel(); renderBattle(g);
+}
+function charInitials(name){
+  return name.split(' ').filter(function(w){return w.length;}).slice(0,2).map(function(w){return w.charAt(0);}).join('').toUpperCase();
+}
+function renderChars(g){
+  var el=document.getElementById('d-chars'), cnt=document.getElementById('d-chars-count');
+  var chars = g.chars || [];
+  cnt.textContent = chars.length ? chars.length+' karakter' : '';
+  if(!chars.length){
+    el.innerHTML='<div class="chars-empty"><b>PENGENALAN KARAKTER — BELUM DITAMBAHKAN</b>Bagian ini disiapkan untuk perkenalan karakter '+g.title+' beserta fotonya, dan akan terisi setelah datanya ditambahkan.</div>';
+    return;
+  }
+  el.innerHTML='<div class="char-grid">'+chars.map(function(c){
+    return '<article class="char-card">'
+      + '<div class="char-photo" style="background:linear-gradient(150deg,hsl('+c.hue+',65%,26%),hsl('+((c.hue+50)%360)+',70%,10%) 75%)">'
+      + (c.img ? '<img src="'+c.img+'" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center"/>'
+               : '<span class="cp-initials">'+charInitials(c.name)+'</span><span class="cp-tag">Foto menyusul</span>')
+      + '</div>'
+      + '<div class="char-body"><div class="char-name">'+c.name+'</div>'
+      + '<div class="char-role">'+c.role+'</div>'
+      + '<p class="char-desc">'+c.desc+'</p></div></article>';
+  }).join('')+'</div>';
+}
+function selectCmd(id){
+  detailCmd=id;
+  renderCmds(); renderCmdPanel(); renderBattleCmds();
+}
+function renderCmds(){
+  var el=document.getElementById('cmd-stack'); el.innerHTML='';
+  CMDS.forEach(function(c){
+    var b=document.createElement('button'); b.type='button';
+    b.className='cmd-btn'+(c.id===detailCmd?' sel':'');
+    b.innerHTML='<span class="cmd-inner"><span class="cmd-main">'+c.main+'</span><span class="cmd-sub">'+c.sub+'</span></span><span class="cmd-key">'+c.key+'</span>';
+    b.addEventListener('click',function(){ selectCmd(c.id); });
+    el.appendChild(b);
+  });
+}
+function cmdPanelHTML(){
+  var g=detailGame;
+  if(detailCmd==='download'){
+    if(g.premium){
+      return '<h3>Take Your Patch // '+g.title+'</h3>'
+        + '<p>Patch ini <b>tidak tersedia gratis</b>. Dapatkan hanya lewat toko resmi HyuseKyotakaID di Trakteer.</p>'
+        + '<p><a class="btn-dl" href="'+g.dl+'" target="_blank" rel="noopener" data-dl-game="'+g.id+'">BELI DI TRAKTEER</a></p>'
+        + '<p class="dl-count" data-dlcount="'+g.id+'">Sudah diklik: … kali</p>'
+        + '<p class="note">Setelah membeli, ikuti petunjuk di halaman Trakteer untuk menerima file patch-nya. Base game tetap siapkan sendiri: '+g.base+'.</p>';
+    }
+    if(g.dl){
+      return '<h3>Take Your Patch // '+g.title+'</h3>'
+        + '<p>File yang dibagikan di sini <b>hanya patch bahasa</b> — bukan base game / ISO / ROM. Di dalam folder unduhan ada file patch, file <b>BACA DULU - Cara Pasang.txt</b>, dan pintasan menuju website ini.</p>'
+        + '<p><a class="btn-dl" href="'+g.dl+'" target="_blank" rel="noopener" data-dl-game="'+g.id+'">UNDUH PATCH</a></p>'
+        + '<p class="dl-count" data-dlcount="'+g.id+'">Sudah diunduh: … kali</p>'
+        + '<p class="note">Base game yang dibutuhkan: '+g.base+'. Setelah mengunduh, buka menu CARA PASANG.</p>';
+    }
+    return '<h3>Take Your Patch // '+g.title+'</h3>'
+      + '<p>File yang dibagikan di sini <b>hanya patch bahasa</b> ('+g.size+') — bukan base game / ISO / ROM.</p>'
+      + '<p class="note">Link unduh patch '+g.version+' untuk judul ini belum dipasang di halaman ini. Siapkan dulu base game-nya: '+g.base+', lalu ikuti menu CARA PASANG.</p>';
+  } else if(detailCmd==='deskripsi'){
+    return '<h3>Deskripsi</h3><p>'+g.desc+'</p>'
+      + '<p class="note">'+g.platform+' • '+g.genre+' • Patch '+g.lang+' • '+g.version+' • Translate by: Hyuse Kyotaka</p>';
+  } else if(detailCmd==='sinopsis'){
+    return '<h3>Sinopsis</h3><p>'+g.synopsis+'</p>';
+  } else if(detailCmd==='screenshot'){
+    if(g.shots && g.shots.length){
+      return '<h3>Screenshot Gameplay</h3><div class="shot-grid">'+g.shots.map(function(u){ return '<img src="'+u+'" alt="" loading="lazy"/>'; }).join('')+'</div>'
+        + '<p class="note">Screenshot dari gameplay versi Bahasa Indonesia (Translate by: Hyuse Kyotaka).</p>';
+    }
+    return '<h3>Screenshot Gameplay</h3><div class="shot-gap">Screenshot gameplay '+g.title+' belum ditambahkan ke halaman ini.</div>';
+  } else if(detailCmd==='gameplay'){
+    return '<h3>Gameplay</h3><p>Link video gameplay YouTube untuk '+g.title+' belum ditambahkan ke halaman ini.</p>';
+  } else if(detailCmd==='carapasang'){
+    if(g.install && g.install.length){
+      return '<h3>Cara Pasang Patch</h3><ol>'
+        + g.install.map(function(t){ return '<li>'+t+'</li>'; }).join('')
+        + '</ol><p class="note">Versi lengkap ada di file BACA DULU - Cara Pasang.txt di dalam paket unduhan. Situs ini tidak menyediakan base game, ISO, atau ROM.</p>';
+    }
+    return '<h3>Cara Pasang Patch (.xdelta)</h3><ol>'
+      + '<li>Siapkan base game original milikmu sendiri: <b>'+g.base+'</b>.</li>'
+      + '<li>Unduh file patch-nya saja dari menu DOWNLOAD (format '+g.size+').</li>'
+      + '<li>Buka <b>Delta Patcher</b> (PC) atau aplikasi xdelta patcher di HP.</li>'
+      + '<li>Pilih file original, pilih file .xdelta, lalu klik <b>Apply patch</b>.</li>'
+      + '<li>Hasilnya adalah file game yang sudah berbahasa Indonesia — jalankan di emulator / konsolmu.</li></ol>'
+      + '<p class="note">Selalu backup file original sebelum patching. Situs ini tidak menyediakan base game, ISO, atau ROM.</p>';
+  }
+  return '';
+}
+function renderCmdPanel(){
+  var html=cmdPanelHTML();
+  document.getElementById('cmd-panel').innerHTML=html;
+  document.getElementById('bs-panel').innerHTML=html;
+  if(detailGame && detailGame.dl) hkLoadDlCount(detailGame);
+}
+var HK_DL_COUNTS={};
+function hkDlLabel(g, val){
+  return (g.premium?'Sudah diklik: ':'Sudah diunduh: ')+(typeof val==='number'?val:'…')+' kali';
+}
+function hkPaintDlCount(g){
+  document.querySelectorAll('[data-dlcount="'+g.id+'"]').forEach(function(el){
+    el.textContent=hkDlLabel(g, HK_DL_COUNTS[g.id]);
+  });
+}
+function hkLoadDlCount(g){
+  if(typeof HK_DL_COUNTS[g.id]==='number'){ hkPaintDlCount(g); return; }
+  fetch('https://abacus.jasoncameron.dev/get/'+HK_REP_NS+'/'+g.id+'-dl')
+    .then(function(r){ return r.json(); })
+    .then(function(j){ HK_DL_COUNTS[g.id]=(j && typeof j.value==='number')?j.value:0; hkPaintDlCount(g); })
+    .catch(function(){ HK_DL_COUNTS[g.id]=0; hkPaintDlCount(g); });
+}
+document.addEventListener('click', function(e){
+  var a=e.target && e.target.closest ? e.target.closest('a.btn-dl[data-dl-game]') : null;
+  if(!a) return;
+  var gid=a.getAttribute('data-dl-game');
+  var g=null;
+  for(var i=0;i<GAMES.length;i++){ if(GAMES[i].id===gid){ g=GAMES[i]; break; } }
+  if(!g) return;
+  if(typeof HK_DL_COUNTS[gid]==='number'){ HK_DL_COUNTS[gid]++; hkPaintDlCount(g); }
+  fetch('https://abacus.jasoncameron.dev/hit/'+HK_REP_NS+'/'+gid+'-dl')
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if(j && typeof j.value==='number'){ HK_DL_COUNTS[gid]=j.value; hkPaintDlCount(g); } })
+    .catch(function(){});
+});
+/* ---------- BATTLE STAGE (landscape) ---------- */
+function battleInitials(title){
+  return title.replace(/[:()]/g,' ').split(' ').filter(function(w){return w.length>1;}).slice(0,2).map(function(w){return w.charAt(0);}).join('').toUpperCase();
+}
+function renderBattleCmds(){
+  var el=document.getElementById('bs-commands'); if(!el) return;
+  el.innerHTML='<span class="bs-cmd-label">Command</span>';
+  CMDS.forEach(function(c){
+    var b=document.createElement('button'); b.type='button';
+    b.className='bs-cmd'+(c.id===detailCmd?' sel':'');
+    b.setAttribute('aria-label', c.main+' — '+c.sub);
+    b.innerHTML='<span class="cm">'+c.main+'</span><span class="ck">'+c.key+'</span>';
+    b.addEventListener('click',function(){ selectCmd(c.id); });
+    el.appendChild(b);
+  });
+}
+function renderBattle(g){
+  var short=(g.rname||g.title.split(':')[0]);
+  document.getElementById('bs-bg').style.background=
+    'linear-gradient(150deg,hsl('+g.hue+',60%,24%),hsl('+((g.hue+60)%360)+',65%,8%) 72%)';
+  document.getElementById('bs-banner').innerHTML=short.toUpperCase()+'<small>// '+g.platform+' • '+g.genre+' • '+g.version+'</small>';
+  var bsPhoto=document.getElementById('bs-photo');
+  if(g.cover){
+    bsPhoto.style.background='#101018';
+    bsPhoto.style.padding='0';
+    bsPhoto.innerHTML='<img src="'+g.cover+'" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"/>';
+  } else {
+    bsPhoto.style.background=
+      'linear-gradient(150deg,hsl('+g.hue+',65%,26%),hsl('+((g.hue+50)%360)+',70%,10%) 75%)';
+    bsPhoto.style.padding='';
+    bsPhoto.innerHTML='<span class="ini">'+battleInitials(g.title)+'</span><span class="tag">Foto menyusul</span>';
+  }
+  document.getElementById('bs-name').textContent=g.title;
+  document.getElementById('bs-code').textContent='(code name: '+g.platform+' // '+g.genre+')';
+  var tb=document.getElementById('bs-trans-bar'), tv=document.getElementById('bs-trans-val');
+  if(g.progress===null){ tb.style.width='100%'; tb.style.background='#3A3A4C'; tv.textContent=g.status; }
+  else { tb.style.width=g.progress+'%'; tb.style.background=''; tv.textContent=g.progress+'/100'; }
+  var qb=document.getElementById('bs-qa-bar'), qv=document.getElementById('bs-qa-val');
+  if(g.qa===null){ qb.style.width='100%'; qb.style.background='#3A3A4C'; qv.textContent='—'; }
+  else { qb.style.width=g.qa+'%'; qb.style.background=''; qv.textContent=g.qa+'/100'; }
+  document.getElementById('bs-log-inner').innerHTML=
+    '<div class="bs-turn">'+short.toUpperCase()+"'S TURN</div>"
+    + '<p class="bs-logline"><span class="who">STATUS</span> — '+g.status+'</p>'
+    + '<p class="bs-logline"><span class="who">PLATFORM</span> — '+g.platform+'</p>'
+    + '<p class="bs-logline"><span class="who">GAME ID</span> — '+(g.gid||'-')+'</p>'
+    + '<p class="bs-logline"><span class="who">BASE</span> — '+g.base+'</p>'
+    + (g.progress===100 ? '<span class="bs-onemore">1 More! Patch Ready</span>' : '')
+    + '<div class="bs-weak"><div class="wt">Target // '+g.title+'</div><div class="wv">WEAK: '+g.genre+'</div><div class="wp">'+g.platform+' // PATCH '+g.lang+' // '+g.version+'</div></div>';
+  renderBattleCmds();
+}
+function goHome(){
+  listCtx=null;
+  showView('home');
+}
+document.getElementById('back-btn').addEventListener('click', function(){
+  if(hkDepth>0){ history.back(); }
+  else if(returnView==='list' && listCtx){ renderList(); showView('list'); }
+  else { goHome(); }
+});
+document.getElementById('list-back').addEventListener('click', function(){
+  if(hkDepth>0){ history.back(); } else { goHome(); }
+});
+document.getElementById('brand-home').addEventListener('click', function(){
+  if(currentView==='home') return;
+  if(hkDepth>0){ hkJumpHome=true; history.go(-hkDepth); } else { goHome(); }
+});
+document.getElementById('big-download').addEventListener('click', function(){ openDetail(activeGame.id); });
+document.getElementById('search').addEventListener('input', function(e){
+  keyword = e.target.value.trim().toLowerCase();
+  if(keyword){
+    listCtx={type:'search', value:''};
+    renderList();
+    if(currentView!=='list') hkPush('list');
+    showView('list');
+  } else {
+    goHome();
+  }
+});
+renderAll();
+  //]]>
+  </script>
+<script type='text/javascript'>
+  //<![CDATA[
+    (function(){
+      var w=document.getElementById('hk-welcome');
+      if(!w) return;
+      var seen=false;
+      try{ seen=sessionStorage.getItem('hk_welcomed')==='1'; }catch(e){}
+      if(!seen){ w.classList.add('show'); }
+      function close(){
+        w.classList.remove('show');
+        try{ sessionStorage.setItem('hk_welcomed','1'); }catch(e){}
+      }
+      document.getElementById('hk-welcome-btn').addEventListener('click', close);
+      w.addEventListener('click', function(ev){ if(ev.target===w) close(); });
+    })();
+  //]]>
+  </script>
+
+</body>
+</html>
